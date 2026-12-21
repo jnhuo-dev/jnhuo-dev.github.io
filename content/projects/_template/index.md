@@ -2,8 +2,10 @@
 # 작업 정보. # 로 시작하는 줄은 메모라서 지워도 됩니다.
 
 title: 작업 이름               # 필수
-category: development         # 필수: development(개발) / bim / architecture(건축 설계)
-year: 2026                    # 필수: 2026 또는 2025-2026
+category: development         # 필수: development(개발) / bim / architecture(건축 설계) / side(사이드 프로젝트) / notes(공부 노트)
+year: 2026                    # 필수: 2026 또는 2025-2026 (노트는 아래 date만 써도 됨)
+# date: 2026-12-21            # 노트에 쓰는 날짜. 목록에 연도 대신 표시되고 최신순으로 정렬
+# tags: [Revit API, WPF]      # 노트·사이드 프로젝트의 주제 태그
 
 summary: 목록과 미리보기에 나오는 한 줄 설명
 type: Revit 애드인              # 예: Revit 애드인, 자동화 연구, 주택 설계, 설계 공모전

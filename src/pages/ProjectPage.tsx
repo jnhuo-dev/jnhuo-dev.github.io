@@ -24,6 +24,8 @@ export default function ProjectPage() {
 
   const category = categoryLabel(project.category);
   const { prev, next } = neighbors(projects, project.slug);
+  // 사이드 프로젝트와 노트는 이미지가 없어도 '이미지 준비 중' 자리를 만들지 않는다.
+  const textOnly = project.category === "side" || project.category === "notes";
 
   // 본문의 [링크](#/projects/...)를 새로고침 없이 이동시킨다.
   const onProseClick = (event: MouseEvent<HTMLDivElement>) => {
@@ -62,9 +64,15 @@ export default function ProjectPage() {
         <dl className="spec">
           <SpecRow label={t("spec_category")}>{category}</SpecRow>
           {project.type ? <SpecRow label={t("spec_type")}>{project.type}</SpecRow> : null}
-          <SpecRow label={t("spec_year")}>
-            <span className="num">{project.year}</span>
-          </SpecRow>
+          {project.date ? (
+            <SpecRow label={t("spec_date")}>
+              <span className="num">{project.date}</span>
+            </SpecRow>
+          ) : (
+            <SpecRow label={t("spec_year")}>
+              <span className="num">{project.year}</span>
+            </SpecRow>
+          )}
           {project.role ? <SpecRow label={t("spec_role")}>{project.role}</SpecRow> : null}
           {project.award ? (
             <SpecRow label={t("spec_award")}>
@@ -77,6 +85,17 @@ export default function ProjectPage() {
                 {project.tools.map((tool) => (
                   <span key={tool} className="chip">
                     {tool}
+                  </span>
+                ))}
+              </span>
+            </SpecRow>
+          ) : null}
+          {project.tags.length > 0 ? (
+            <SpecRow label={t("spec_tags")}>
+              <span className="chips">
+                {project.tags.map((tag) => (
+                  <span key={tag} className="chip">
+                    {tag}
                   </span>
                 ))}
               </span>
@@ -104,14 +123,14 @@ export default function ProjectPage() {
         </section>
       ) : null}
 
-      {project.figures.length > 0 || !project.cover ? (
+      {project.figures.length > 0 || (!project.cover && !textOnly) ? (
         <section className="section">
           <h2 className="section__title">{t("section_images")}</h2>
           <div className="figs">
             {project.figures.map((figure) => (
               <Fig key={figure.name} figure={figure} alt={project.title} />
             ))}
-            {!project.cover && project.figures.length === 0 ? <Fig alt={project.title} /> : null}
+            {!project.cover && !textOnly && project.figures.length === 0 ? <Fig alt={project.title} /> : null}
           </div>
         </section>
       ) : null}

@@ -25,14 +25,16 @@ const CATEGORIES: Category[] = [
   { id: "development", code: "D", label: "개발" },
   { id: "bim", code: "B", label: "BIM" },
   { id: "architecture", code: "A", label: "건축 설계" },
+  { id: "side", code: "S", label: "사이드 프로젝트" },
+  { id: "notes", code: "N", label: "공부 노트" },
 ];
 
 const PROJECT_KEYS = [
-  "title", "category", "year", "type", "role", "tools", "summary", "award",
+  "title", "category", "year", "date", "tags", "type", "role", "tools", "summary", "award",
   "featured", "draft", "order", "cover", "captions", "links",
 ];
 // index.en.md에 쓸 수 있는 항목 (나머지는 한국어 파일 값을 그대로 쓴다)
-const PROJECT_EN_KEYS = ["title", "type", "role", "summary", "award", "captions", "links"];
+const PROJECT_EN_KEYS = ["title", "type", "role", "summary", "award", "tags", "captions", "links"];
 const PROFILE_EN_KEYS = [
   "name", "role", "intro", "description", "contactNote",
   "career", "education", "experience", "certificates", "awards", "skills",
@@ -148,7 +150,7 @@ function generateModule(ctx: Ctx) {
 function loadProjects(ctx: Ctx, dir: string): Project[] {
   if (!fs.existsSync(dir)) return [];
 
-  const loaded: (Project & { sortYear: number; order: number })[] = [];
+  const loaded: (Project & { sortYear: number; sortDate: string; order: number })[] = [];
 
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (!entry.isDirectory() || entry.name.startsWith("_") || entry.name.startsWith(".")) continue;
@@ -171,9 +173,14 @@ function loadProjects(ctx: Ctx, dir: string): Project[] {
     if (!CATEGORIES.some((c) => c.id === category)) {
       fail(ctx, file, `category에는 ${CATEGORIES.map((c) => c.id).join(", ")} 중 하나를 써주세요. (지금 값: ${String(category ?? "없음")})`);
     }
-    const year = data.year == null ? "" : String(data.year).trim();
+    // 노트처럼 날짜(date)를 쓰면 연도는 날짜에서 가져온다.
+    const date = optionalString(data.date);
+    if (date && !/^\d{4}([.-]\d{1,2}){0,2}$/.test(date)) {
+      fail(ctx, file, `date는 2026-12-21 또는 2026.12 같은 형식으로 써주세요. (지금 값: ${date})`);
+    }
+    const year = data.year == null ? (date?.slice(0, 4) ?? "") : String(data.year).trim();
     const years = year.match(/\d{4}/g);
-    if (!years) fail(ctx, file, `year에 연도를 써주세요. 예: 2024 또는 2023-2024 (지금 값: ${year || "없음"})`);
+    if (!years) fail(ctx, file, `year에 연도를 써주세요. 예: 2024 또는 2023-2024 (노트는 date만 써도 됩니다) (지금 값: ${year || "없음"})`);
 
     const draft = asBool(data.draft);
     if (draft && ctx.isBuild) continue;
@@ -238,6 +245,8 @@ function loadProjects(ctx: Ctx, dir: string): Project[] {
       title,
       category: category as Project["category"],
       year,
+      date,
+      tags: asStringList(ctx, file, data.tags, "tags"),
       type: optionalString(data.type),
       role: optionalString(data.role),
       tools: asStringList(ctx, file, data.tools, "tools"),
@@ -253,6 +262,7 @@ function loadProjects(ctx: Ctx, dir: string): Project[] {
       links,
       en,
       sortYear: Math.max(...years.map(Number)),
+      sortDate: date ? date.replace(/[.-](\d)(?=[.-]|$)/g, "-0$1").replace(/\./g, "-") : "",
       order: optionalString(data.order) ? Number(data.order) || 0 : Number.MAX_SAFE_INTEGER,
     });
   }
@@ -262,8 +272,14 @@ function loadProjects(ctx: Ctx, dir: string): Project[] {
   for (const category of CATEGORIES) {
     const items = loaded
       .filter((p) => p.category === category.id)
-      .sort((a, b) => b.sortYear - a.sortYear || a.order - b.order || a.title.localeCompare(b.title, "ko"));
-    items.forEach(({ sortYear: _y, order: _o, ...project }, index) => {
+      .sort(
+        (a, b) =>
+          b.sortYear - a.sortYear ||
+          b.sortDate.localeCompare(a.sortDate) ||
+          a.order - b.order ||
+          a.title.localeCompare(b.title, "ko"),
+      );
+    items.forEach(({ sortYear: _y, sortDate: _d, order: _o, ...project }, index) => {
       sorted.push({ ...project, no: `${category.code}-${String(index + 1).padStart(2, "0")}` });
     });
   }
@@ -284,6 +300,7 @@ function loadProjectEn(ctx: Ctx, folder: string, images: string[]): ProjectText 
     role: optionalString(data.role),
     summary: optionalString(data.summary),
     award: optionalString(data.award),
+    tags: data.tags != null ? asStringList(ctx, file, data.tags, "tags") : undefined,
     captions: Object.keys(captions).length > 0 ? captions : undefined,
     links: data.links != null ? asLinks(ctx, file, data.links) : undefined,
     html: body.trim() ? renderMarkdown(ctx, file, folder, images, body, new Set(), new Set()) : undefined,

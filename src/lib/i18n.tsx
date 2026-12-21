@@ -30,6 +30,8 @@ const STRINGS = {
     spec_award: "수상",
     spec_tools: "도구",
     spec_links: "링크",
+    spec_date: "날짜",
+    spec_tags: "태그",
     prev: "← 이전 작업",
     next: "다음 작업 →",
     pager_label: "이전·다음 작업",
@@ -70,6 +72,8 @@ const STRINGS = {
     spec_award: "Award",
     spec_tools: "Tools",
     spec_links: "Links",
+    spec_date: "Date",
+    spec_tags: "Tags",
     prev: "← Previous",
     next: "Next →",
     pager_label: "Previous and next project",
@@ -92,8 +96,8 @@ const STRINGS = {
 export type StringKey = keyof (typeof STRINGS)["ko"];
 
 const CATEGORY_LABELS: Record<Lang, Record<CategoryId, string>> = {
-  ko: { development: "개발", bim: "BIM", architecture: "건축 설계" },
-  en: { development: "Development", bim: "BIM", architecture: "Architecture" },
+  ko: { development: "개발", bim: "BIM", architecture: "건축 설계", side: "사이드 프로젝트", notes: "공부 노트" },
+  en: { development: "Development", bim: "BIM", architecture: "Architecture", side: "Side Projects", notes: "Study Notes" },
 };
 
 type LangContextValue = {
@@ -162,6 +166,7 @@ export function localizeProject(project: Project, lang: Lang): Project & { trans
     role: en.role ?? project.role,
     summary: en.summary ?? project.summary,
     award: en.award ?? project.award,
+    tags: en.tags ?? project.tags,
     links: en.links ?? project.links,
     videos: en.videos ?? project.videos,
     html: en.html ?? project.html,

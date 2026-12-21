@@ -1,6 +1,6 @@
 // plugins/content.ts가 content/ 폴더로부터 만들어내는 모듈의 타입
 declare module "virtual:content" {
-  export type CategoryId = "development" | "bim" | "architecture";
+  export type CategoryId = "development" | "bim" | "architecture" | "side" | "notes";
 
   export type Category = {
     id: CategoryId;
@@ -34,6 +34,9 @@ declare module "virtual:content" {
     title: string;
     category: CategoryId;
     year: string;
+    /** 노트 등에 쓰는 날짜. 예: 2026-12-21 */
+    date?: string;
+    tags: string[];
     type?: string;
     role?: string;
     tools: string[];
@@ -59,6 +62,7 @@ declare module "virtual:content" {
     role?: string;
     summary?: string;
     award?: string;
+    tags?: string[];
     /** 이미지 파일 이름 → 영어 캡션 */
     captions?: Record<string, string>;
     links?: ProjectLink[];

@@ -766,3 +766,109 @@ ol {
     font-size: 0.75rem;
   }
 }
+
+/* ───────── side projects / notes ───────── */
+
+.cards--small {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 20px;
+}
+
+.cards--small .card__image {
+  border-radius: 10px;
+}
+
+.cards--small .card__title {
+  font-size: 1.05rem;
+}
+
+.cards--small .card__summary {
+  font-size: 0.9rem;
+}
+
+.notes {
+  border-top: var(--line-ink);
+  list-style: none;
+}
+
+.notes li {
+  border-bottom: var(--line);
+}
+
+.note-row {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) auto;
+  gap: 8px 24px;
+  align-items: baseline;
+  padding: 20px 0;
+}
+
+.note-row__date {
+  color: var(--ink-3);
+  font-size: 0.9rem;
+}
+
+.note-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.note-row__title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: color 0.15s;
+}
+
+.note-row:hover .note-row__title {
+  color: var(--accent);
+}
+
+.note-row__summary {
+  color: var(--ink-2);
+  font-size: 0.94rem;
+}
+
+.note-row__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.note-row__tags .chip {
+  font-size: 0.8rem;
+}
+
+@media (max-width: 960px) {
+  .cards--small {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .cards--small {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .note-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .note-row__tags {
+    justify-content: flex-start;
+  }
+}
+
+.card--text {
+  height: 100%;
+  padding: 4px 24px 24px;
+  border-radius: 10px;
+  background: var(--card);
+  transition: background 0.15s;
+}
+
+.card--text:hover {
+  background: #eeeeee;
+}
