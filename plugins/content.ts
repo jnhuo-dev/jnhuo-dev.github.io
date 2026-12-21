@@ -3,6 +3,7 @@
  *
  * content/projects/<폴더>/index.md  → 프로젝트 1개 (폴더 안의 이미지는 자동 연결)
  * content/profile/index.md          → 소개 페이지
+ * 같은 폴더의 index.en.md             → 영어 버전 (있으면 EN 버튼에서 사용, 없으면 한국어를 보여줌)
  *
  * 필수값이 빠지거나 형식이 틀리면 어느 파일이 문제인지 알려주고 빌드를 멈춘다.
  */
@@ -12,7 +13,7 @@ import { imageSize } from "image-size";
 import { Marked } from "marked";
 import { parse as parseYaml } from "yaml";
 import type { Plugin } from "vite";
-import type { Category, Entry, Figure, Profile, Project, ProjectLink, Video } from "virtual:content";
+import type { Category, Entry, Figure, Profile, ProfileText, Project, ProjectLink, ProjectText, Video } from "virtual:content";
 
 const VIRTUAL_ID = "virtual:content";
 const RESOLVED_ID = `\0${VIRTUAL_ID}`;
@@ -24,12 +25,21 @@ const CATEGORIES: Category[] = [
   { id: "development", code: "D", label: "개발" },
   { id: "bim", code: "B", label: "BIM" },
   { id: "architecture", code: "A", label: "건축 설계" },
+  { id: "side", code: "S", label: "사이드 프로젝트" },
+  { id: "notes", code: "N", label: "공부 노트" },
 ];
 
 const PROJECT_KEYS = [
-  "title", "category", "year", "type", "role", "tools", "summary", "award",
+  "title", "category", "year", "date", "tags", "type", "role", "tools", "summary", "award",
   "featured", "draft", "order", "cover", "captions", "links",
 ];
+// index.en.md에 쓸 수 있는 항목 (나머지는 한국어 파일 값을 그대로 쓴다)
+const PROJECT_EN_KEYS = ["title", "type", "role", "summary", "award", "tags", "captions", "links"];
+const PROFILE_EN_KEYS = [
+  "name", "role", "intro", "description", "contactNote",
+  "career", "education", "experience", "certificates", "awards", "skills",
+];
+
 const TEMPLATE_TITLE = "작업 이름";
 const TEMPLATE_SUMMARY = "목록과 미리보기에 나오는 한 줄 설명";
 // 본문이 이보다 길면(공백 제외 글자 수) 글 읽기 중심 레이아웃을 쓴다.
@@ -140,7 +150,7 @@ function generateModule(ctx: Ctx) {
 function loadProjects(ctx: Ctx, dir: string): Project[] {
   if (!fs.existsSync(dir)) return [];
 
-  const loaded: (Project & { sortYear: number; order: number })[] = [];
+  const loaded: (Project & { sortYear: number; sortDate: string; order: number })[] = [];
 
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (!entry.isDirectory() || entry.name.startsWith("_") || entry.name.startsWith(".")) continue;
@@ -163,9 +173,14 @@ function loadProjects(ctx: Ctx, dir: string): Project[] {
     if (!CATEGORIES.some((c) => c.id === category)) {
       fail(ctx, file, `category에는 ${CATEGORIES.map((c) => c.id).join(", ")} 중 하나를 써주세요. (지금 값: ${String(category ?? "없음")})`);
     }
-    const year = data.year == null ? "" : String(data.year).trim();
+    // 노트처럼 날짜(date)를 쓰면 연도는 날짜에서 가져온다.
+    const date = optionalString(data.date);
+    if (date && !/^\d{4}([.-]\d{1,2}){0,2}$/.test(date)) {
+      fail(ctx, file, `date는 2026-12-21 또는 2026.12 같은 형식으로 써주세요. (지금 값: ${date})`);
+    }
+    const year = data.year == null ? (date?.slice(0, 4) ?? "") : String(data.year).trim();
     const years = year.match(/\d{4}/g);
-    if (!years) fail(ctx, file, `year에 연도를 써주세요. 예: 2024 또는 2023-2024 (지금 값: ${year || "없음"})`);
+    if (!years) fail(ctx, file, `year에 연도를 써주세요. 예: 2024 또는 2023-2024 (노트는 date만 써도 됩니다) (지금 값: ${year || "없음"})`);
 
     const draft = asBool(data.draft);
     if (draft && ctx.isBuild) continue;
@@ -215,12 +230,23 @@ function loadProjects(ctx: Ctx, dir: string): Project[] {
       coverName = images.find((name) => /^cover\./i.test(name)) ?? images.find((name) => !usedInBody.has(name));
     }
 
+    const en = loadProjectEn(ctx, folder, images);
+    // 영어 링크 이름이 있으면 영상 제목도 영어로
+    if (en?.links) {
+      en.videos = videos.map((video) => ({
+        ...video,
+        label: en.links!.find((link) => youtube(link.url)?.src === video.src)?.label ?? video.label,
+      }));
+    }
+
     loaded.push({
       slug: entry.name,
       no: "",
       title,
       category: category as Project["category"],
       year,
+      date,
+      tags: asStringList(ctx, file, data.tags, "tags"),
       type: optionalString(data.type),
       role: optionalString(data.role),
       tools: asStringList(ctx, file, data.tools, "tools"),
@@ -234,7 +260,9 @@ function loadProjects(ctx: Ctx, dir: string): Project[] {
       html,
       long: html.replace(/<[^>]+>/g, "").replace(/\s+/g, "").length > LONG_TEXT,
       links,
+      en,
       sortYear: Math.max(...years.map(Number)),
+      sortDate: date ? date.replace(/[.-](\d)(?=[.-]|$)/g, "-0$1").replace(/\./g, "-") : "",
       order: optionalString(data.order) ? Number(data.order) || 0 : Number.MAX_SAFE_INTEGER,
     });
   }
@@ -244,12 +272,39 @@ function loadProjects(ctx: Ctx, dir: string): Project[] {
   for (const category of CATEGORIES) {
     const items = loaded
       .filter((p) => p.category === category.id)
-      .sort((a, b) => b.sortYear - a.sortYear || a.order - b.order || a.title.localeCompare(b.title, "ko"));
-    items.forEach(({ sortYear: _y, order: _o, ...project }, index) => {
+      .sort(
+        (a, b) =>
+          b.sortYear - a.sortYear ||
+          b.sortDate.localeCompare(a.sortDate) ||
+          a.order - b.order ||
+          a.title.localeCompare(b.title, "ko"),
+      );
+    items.forEach(({ sortYear: _y, sortDate: _d, order: _o, ...project }, index) => {
       sorted.push({ ...project, no: `${category.code}-${String(index + 1).padStart(2, "0")}` });
     });
   }
   return sorted;
+}
+
+function loadProjectEn(ctx: Ctx, folder: string, images: string[]): ProjectText | undefined {
+  const file = findFile(folder, "index.en.md");
+  if (!file) return undefined;
+
+  const { data, body } = readFrontmatter(ctx, file);
+  warnUnknownKeys(ctx, file, data, PROJECT_EN_KEYS);
+  const captions = asStringMap(ctx, file, data.captions, "captions");
+
+  return {
+    title: optionalString(data.title),
+    type: optionalString(data.type),
+    role: optionalString(data.role),
+    summary: optionalString(data.summary),
+    award: optionalString(data.award),
+    tags: data.tags != null ? asStringList(ctx, file, data.tags, "tags") : undefined,
+    captions: Object.keys(captions).length > 0 ? captions : undefined,
+    links: data.links != null ? asLinks(ctx, file, data.links) : undefined,
+    html: body.trim() ? renderMarkdown(ctx, file, folder, images, body, new Set(), new Set()) : undefined,
+  };
 }
 
 /* ───────── profile ───────── */
@@ -279,10 +334,38 @@ function loadProfile(ctx: Ctx, dir: string): Profile {
     experience: asEntries(ctx, file, data.experience, "experience"),
     certificates: asEntries(ctx, file, data.certificates, "certificates"),
     awards: asEntries(ctx, file, data.awards, "awards"),
-    skills: Object.entries(asObject(ctx, file, data.skills, "skills")).map(([group, items]) => ({
-      group,
-      items: asStringList(ctx, file, items, `skills.${group}`),
-    })),
+    skills: asSkills(ctx, file, data.skills),
+    en: loadProfileEn(ctx, dir, images),
+  };
+}
+
+function asSkills(ctx: Ctx, file: string, value: unknown) {
+  return Object.entries(asObject(ctx, file, value, "skills")).map(([group, items]) => ({
+    group,
+    items: asStringList(ctx, file, items, `skills.${group}`),
+  }));
+}
+
+function loadProfileEn(ctx: Ctx, dir: string, images: string[]): ProfileText | undefined {
+  const file = findFile(dir, "index.en.md");
+  if (!file) return undefined;
+
+  const { data, body } = readFrontmatter(ctx, file);
+  warnUnknownKeys(ctx, file, data, PROFILE_EN_KEYS);
+  const entries = (key: string) => (data[key] != null ? asEntries(ctx, file, data[key], key) : undefined);
+
+  return {
+    name: optionalString(data.name),
+    role: optionalString(data.role),
+    intro: optionalString(data.intro),
+    contactNote: optionalString(data.contactNote),
+    html: body.trim() ? renderMarkdown(ctx, file, dir, images, body, new Set(), new Set()) : undefined,
+    career: entries("career"),
+    education: entries("education"),
+    experience: entries("experience"),
+    certificates: entries("certificates"),
+    awards: entries("awards"),
+    skills: data.skills != null ? asSkills(ctx, file, data.skills) : undefined,
   };
 }
 

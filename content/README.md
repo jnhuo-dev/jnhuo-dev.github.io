@@ -37,7 +37,9 @@ npm run new -- 새-폴더-이름
 
 - **폴더 이름**은 주소(URL)로 쓰입니다. 영어 소문자, 숫자, `-`만 씁니다. 예: `rebar-auto-placer`
 - **필수 항목**은 `title`, `category`, `year` 세 개뿐입니다. 나머지는 없어도 됩니다.
-- **category**: `development`(개발), `bim`, `architecture`(건축 설계)
+- **category**: `development`(개발), `bim`, `architecture`(건축 설계), `side`(사이드 프로젝트), `notes`(공부 노트)
+- **사이드 프로젝트**(`side`)는 작은 카드 3열로 나옵니다. 간단한 토이 프로젝트용이고, 이미지가 없어도 됩니다.
+- **공부 노트**(`notes`)는 이미지 없이 "날짜 · 제목 · 태그" 목록으로 나옵니다. `year` 대신 `date: 2026-12-21`만 써도 되고, 최신 날짜가 위로 옵니다. 주제는 `tags: [Revit API, WPF]`로 붙입니다.
 - **순서**: 분류별로 최신 연도가 위에 옵니다. 같은 연도끼리는 `order`가 작은 것이 위입니다.
 - **이미지**는 jpg, png, webp를 쓸 수 있습니다. 휴대폰 사진처럼 큰 파일은 가로 1600~2000px 정도로 줄여서 올리면 사이트가 빨라집니다.
 - **대표 이미지**: `cover.jpg` → 없으면 파일 이름순 첫 번째 이미지. `cover: 03.jpg`처럼 직접 고를 수도 있습니다.
@@ -48,6 +50,32 @@ npm run new -- 새-폴더-이름
 - **유튜브 영상**: `links`에 유튜브 주소를 넣으면 대표 이미지 아래에서 바로 재생됩니다. 본문 중간에 넣고 싶으면 주소만 한 줄에 따로 쓰세요. (같은 영상을 두 번 넣어도 한 번만 나옵니다)
 - **긴 글**은 자동으로 글 읽기 좋은 배치로 바뀝니다. 본문이 넓어지고, 작업 정보 표가 오른쪽에 따라다닙니다.
 - 템플릿 문구(`작업 이름`, `목록과 미리보기에 나오는 한 줄 설명`)를 그대로 두면 배포가 멈춥니다. 작성 중이면 `draft: true`를 넣으세요.
+
+## 영어 버전 (EN 버튼)
+
+사이트 오른쪽 위의 `KO | EN` 버튼으로 언어를 바꿀 수 있습니다. 처음 방문한 사람은 브라우저 언어를 따르고(한국어가 아니면 영어), 고른 언어는 기억됩니다.
+
+영어 글은 같은 폴더의 `index.en.md`에 씁니다. 바꾸고 싶은 항목만 쓰면 되고, 빠진 항목은 한국어 값이 그대로 나옵니다.
+
+```md
+---
+title: BIM Review Report Automation   # 없으면 한국어 title
+summary: 영어 한 줄 설명
+type: Revit add-in
+role: Personal project
+award: 2019 BIM AWARDS Excellence Prize
+captions:
+  cover.jpg: 영어 캡션
+links:
+  Video: https://youtu.be/...          # 링크 이름만 영어로 (주소는 같게)
+---
+
+영어 본문
+```
+
+- 쓸 수 있는 항목: `title`, `summary`, `type`, `role`, `award`, `captions`, `links` 와 본문. 연도·분류·도구·이미지는 한국어 파일 것을 같이 씁니다.
+- `index.en.md`가 없거나 본문이 비어 있으면, EN에서는 한국어 본문 위에 "아직 영어 버전이 없다"는 안내가 나옵니다.
+- 소개 페이지는 `profile/index.en.md`에 `name`, `role`, `intro`, `contactNote`, `career`, `education`, `experience`, `certificates`, `awards`, `skills`, 본문을 쓸 수 있습니다.
 
 ## 본문 쓰는 법
 
