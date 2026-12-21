@@ -2,15 +2,12 @@ import type { Figure } from "virtual:content";
 
 type FigProps = {
   figure?: Figure;
-  index: number;
   alt: string;
   eager?: boolean;
 };
 
-/** 도면처럼 번호가 붙은 이미지. 이미지가 없으면 해치 패턴으로 자리를 표시한다. */
-export default function Fig({ figure, index, alt, eager = false }: FigProps) {
-  const label = `FIG. ${String(index).padStart(2, "0")}`;
-
+/** 작업 이미지. 누르면 원본이 열리고, 이미지가 없으면 회색 자리 표시를 보여준다. */
+export default function Fig({ figure, alt, eager = false }: FigProps) {
   return (
     <figure className="fig">
       {figure ? (
@@ -25,14 +22,11 @@ export default function Fig({ figure, index, alt, eager = false }: FigProps) {
           />
         </a>
       ) : (
-        <div className="fig__frame hatch" role="img" aria-label={`${alt} 이미지 준비 중`}>
+        <div className="fig__frame placeholder" role="img" aria-label={`${alt} 이미지 준비 중`}>
           <span>이미지 준비 중</span>
         </div>
       )}
-      <figcaption>
-        <span className="mono">{label}</span>
-        {figure?.caption ? <span>{figure.caption}</span> : null}
-      </figcaption>
+      {figure?.caption ? <figcaption>{figure.caption}</figcaption> : null}
     </figure>
   );
 }

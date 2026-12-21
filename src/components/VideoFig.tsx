@@ -14,10 +14,7 @@ export default function VideoFig({ video, title }: { video: Video; title: string
           allowFullScreen
         />
       </div>
-      <figcaption>
-        <span className="mono">VIDEO</span>
-        <span>{video.label}</span>
-      </figcaption>
+      <figcaption>{video.label}</figcaption>
     </figure>
   );
 }

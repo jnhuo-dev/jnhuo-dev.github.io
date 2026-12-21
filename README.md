@@ -2,7 +2,7 @@
 
 박준호 포트폴리오. https://jnhuo-dev.github.io/
 
-도면 시트를 모티프로 한 사이트입니다. 작업 목록은 도면 목록표, 각 작업은 한 장의 도면(D-01, B-01, A-01 …), 하단은 표제란입니다.
+흰 배경, Pretendard 글꼴, 주황 포인트 색의 깔끔한 사이트입니다. 섹션마다 위에 굵은 선, 왼쪽에 제목, 오른쪽에 내용을 둡니다.
 
 ## 내용 수정
 
@@ -25,7 +25,7 @@ npm run build    # 타입 검사 + 빌드 (content 오류도 여기서 잡힘)
 | `content/` | 사이트 내용 (프로젝트, 소개) |
 | `plugins/content.ts` | `content/`를 읽어 검증하고 `virtual:content` 모듈로 만드는 Vite 플러그인 |
 | `src/pages/` | 작업 목록, 작업 상세, 소개, 연락 |
-| `src/styles/` | `tokens.css`(색·글꼴), `site.css` |
+| `src/styles/` | `tokens.css`(색·여백), `site.css`. 글꼴은 `pretendard` 패키지로 직접 포함 |
 | `scripts/new-project.mjs` | `npm run new` |
 
 ## 배포

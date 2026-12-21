@@ -1,13 +1,13 @@
 import { useEffect } from "react";
 import { categories, profile, projects, type Project } from "virtual:content";
 
-export { builtAt, categories, profile, projects } from "virtual:content";
+export { categories, profile, projects } from "virtual:content";
 
-/** 사이트 공통 시트. 작업은 D-01 같은 번호, 나머지 페이지는 G 번호를 쓴다. */
-export const sheets = [
-  { path: "/", no: "G-00", label: "작업" },
-  { path: "/profile", no: "G-01", label: "소개" },
-  { path: "/contact", no: "G-02", label: "연락" },
+/** 상단 메뉴 */
+export const navItems = [
+  { path: "/", label: "작업" },
+  { path: "/profile", label: "소개" },
+  { path: "/contact", label: "연락" },
 ];
 
 export const projectGroups = categories

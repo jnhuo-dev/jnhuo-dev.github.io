@@ -21,7 +21,6 @@ export default function ProjectPage() {
 
   const category = categoryOf(project);
   const { prev, next } = neighbors(project.slug);
-  const coverOffset = project.cover ? 1 : 0;
 
   // 본문의 [링크](#/projects/...)를 새로고침 없이 이동시킨다.
   const onProseClick = (event: MouseEvent<HTMLDivElement>) => {
@@ -33,85 +32,96 @@ export default function ProjectPage() {
   };
 
   return (
-    <article className="dwg">
-      <nav className="crumbs" aria-label="현재 위치">
-        <Link to="/">작업 목록</Link>
-        <span aria-hidden="true">/</span>
-        <span>{category.label}</span>
-        <span aria-hidden="true">/</span>
-        <span className="mono">{project.no}</span>
-      </nav>
-
-      <header className="dwg__head">
-        <p className="dwg__no">
-          <span className="mono">{project.no}</span>
+    <article className="project">
+      <header className="page-head">
+        <Link to="/" className="back">
+          ← 작업 목록
+        </Link>
+        <p className="page-head__eyebrow">
+          {category.label}
           {project.draft ? <span className="badge">초안 — 배포 시 숨김</span> : null}
         </p>
         <h1>{project.title}</h1>
-        {project.summary ? <p className="dwg__lead">{project.summary}</p> : null}
+        {project.summary ? <p className="page-head__lead">{project.summary}</p> : null}
       </header>
 
-      <div className={`dwg__body${project.long ? " dwg__body--long" : ""}`}>
-        {project.cover || project.videos.length > 0 ? (
-          <div className="dwg__cover">
-            {project.cover ? <Fig figure={project.cover} index={1} alt={project.title} eager /> : null}
-            {project.videos.map((video) => (
-              <VideoFig key={video.src} video={video} title={project.title} />
-            ))}
-          </div>
-        ) : null}
-
-        <div className="dwg__notes">
-          <dl className="spec">
-            <SpecRow label="분류">{category.label}</SpecRow>
-            {project.type ? <SpecRow label="유형">{project.type}</SpecRow> : null}
-            <SpecRow label="연도">
-              <span className="mono">{project.year}</span>
-            </SpecRow>
-            {project.role ? <SpecRow label="역할">{project.role}</SpecRow> : null}
-            {project.award ? (
-              <SpecRow label="수상">
-                <span className="spec__award">{project.award}</span>
-              </SpecRow>
-            ) : null}
-            {project.tools.length > 0 ? <SpecRow label="도구">{project.tools.join(" / ")}</SpecRow> : null}
-            {project.links.length > 0 ? (
-              <SpecRow label="링크">
-                {project.links.map((link) => (
-                  <a key={link.url} href={link.url} target="_blank" rel="noreferrer" className="spec__link">
-                    {link.label} ↗
-                  </a>
-                ))}
-              </SpecRow>
-            ) : null}
-          </dl>
-          {project.html ? (
-            <div className="prose" onClick={onProseClick} dangerouslySetInnerHTML={{ __html: project.html }} />
-          ) : null}
+      {project.cover || project.videos.length > 0 ? (
+        <div className="project__cover">
+          {project.cover ? <Fig figure={project.cover} alt={project.title} eager /> : null}
+          {project.videos.map((video) => (
+            <VideoFig key={video.src} video={video} title={project.title} />
+          ))}
         </div>
+      ) : null}
 
-        {project.figures.length > 0 || !project.cover ? (
-          <div className="dwg__figs">
-            {project.figures.map((figure, i) => (
-              <Fig key={figure.name} figure={figure} index={i + 1 + coverOffset} alt={project.title} />
+      <section className="section">
+        <h2 className="section__title">정보</h2>
+        <dl className="spec">
+          <SpecRow label="분류">{category.label}</SpecRow>
+          {project.type ? <SpecRow label="유형">{project.type}</SpecRow> : null}
+          <SpecRow label="연도">
+            <span className="num">{project.year}</span>
+          </SpecRow>
+          {project.role ? <SpecRow label="역할">{project.role}</SpecRow> : null}
+          {project.award ? (
+            <SpecRow label="수상">
+              <span className="accent">{project.award}</span>
+            </SpecRow>
+          ) : null}
+          {project.tools.length > 0 ? (
+            <SpecRow label="도구">
+              <span className="chips">
+                {project.tools.map((tool) => (
+                  <span key={tool} className="chip">
+                    {tool}
+                  </span>
+                ))}
+              </span>
+            </SpecRow>
+          ) : null}
+          {project.links.length > 0 ? (
+            <SpecRow label="링크">
+              {project.links.map((link) => (
+                <a key={link.url} href={link.url} target="_blank" rel="noreferrer" className="spec__link">
+                  {link.label} ↗
+                </a>
+              ))}
+            </SpecRow>
+          ) : null}
+        </dl>
+      </section>
+
+      {project.html ? (
+        <section className="section">
+          <h2 className="section__title">설명</h2>
+          <div className="prose" onClick={onProseClick} dangerouslySetInnerHTML={{ __html: project.html }} />
+        </section>
+      ) : null}
+
+      {project.figures.length > 0 || !project.cover ? (
+        <section className="section">
+          <h2 className="section__title">이미지</h2>
+          <div className="figs">
+            {project.figures.map((figure) => (
+              <Fig key={figure.name} figure={figure} alt={project.title} />
             ))}
-            {!project.cover && project.figures.length === 0 ? <Fig index={1} alt={project.title} /> : null}
+            {!project.cover && project.figures.length === 0 ? <Fig alt={project.title} /> : null}
           </div>
-        ) : null}
-      </div>
+        </section>
+      ) : null}
 
-      <nav className="sheet-nav" aria-label="이전·다음 작업">
+      <nav className="pager" aria-label="이전·다음 작업">
         {prev ? (
-          <Link to={`/projects/${prev.slug}`} className="sheet-nav__prev">
-            <small className="mono">← {prev.no}</small>
+          <Link to={`/projects/${prev.slug}`} className="pager__prev">
+            <small>← 이전 작업</small>
             <span>{prev.title}</span>
           </Link>
         ) : (
           <span />
         )}
         {next ? (
-          <Link to={`/projects/${next.slug}`} className="sheet-nav__next">
-            <small className="mono">{next.no} →</small>
+          <Link to={`/projects/${next.slug}`} className="pager__next">
+            <small>다음 작업 →</small>
             <span>{next.title}</span>
           </Link>
         ) : (

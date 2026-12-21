@@ -11,83 +11,71 @@ export default function ProfilePage() {
     ["자격", profile.certificates],
     ["수상", profile.awards],
   ];
-  let no = 0;
 
   return (
-    <article className="page">
-      <header className="dwg__head">
-        <p className="dwg__no">
-          <span className="mono">G-01</span>
-        </p>
+    <article>
+      <header className="page-head">
         <h1>
           {profile.name}
           {profile.nameEn ? <span className="h1__en">{profile.nameEn}</span> : null}
         </h1>
-        {profile.role ? <p className="dwg__lead">{profile.role}</p> : null}
+        {profile.role ? <p className="page-head__lead">{profile.role}</p> : null}
       </header>
 
-      <div className="profile">
-        {profile.photo ? (
-          <figure className="profile__photo">
-            <img src={profile.photo} alt={`${profile.name} 사진`} />
-          </figure>
-        ) : null}
-        {profile.html ? <div className="prose" dangerouslySetInnerHTML={{ __html: profile.html }} /> : null}
-      </div>
+      <section className="section">
+        <h2 className="section__title">소개</h2>
+        <div className="profile">
+          {profile.photo ? (
+            <figure className="profile__photo">
+              <img src={profile.photo} alt={`${profile.name} 사진`} />
+            </figure>
+          ) : null}
+          {profile.html ? <div className="prose" dangerouslySetInnerHTML={{ __html: profile.html }} /> : null}
+        </div>
+      </section>
 
-      <div className="schedules">
-        {schedules.map(([title, entries]) =>
-          entries.length > 0 ? <Schedule key={title} no={++no} title={title} entries={entries} /> : null,
-        )}
-        {profile.skills.length > 0 ? (
-          <section className="schedule">
-            <h2>
-              <span className="mono">{String(++no).padStart(2, "0")}</span>
-              기술
-            </h2>
-            <table>
-              <tbody>
-                {profile.skills.map((skill) => (
-                  <tr key={skill.group}>
-                    <th scope="row">{skill.group}</th>
-                    <td>{skill.items.join(" / ")}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </section>
-        ) : null}
-      </div>
+      {schedules.map(([title, entries]) => (entries.length > 0 ? <Schedule key={title} title={title} entries={entries} /> : null))}
+
+      {profile.skills.length > 0 ? (
+        <section className="section">
+          <h2 className="section__title">기술</h2>
+          <dl className="spec">
+            {profile.skills.map((skill) => (
+              <div key={skill.group}>
+                <dt>{skill.group}</dt>
+                <dd>
+                  <span className="chips">
+                    {skill.items.map((item) => (
+                      <span key={item} className="chip">
+                        {item}
+                      </span>
+                    ))}
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
     </article>
   );
 }
 
-function Schedule({ no, title, entries }: { no: number; title: string; entries: Entry[] }) {
-  const hasPeriod = entries.some((entry) => entry.period);
-
+function Schedule({ title, entries }: { title: string; entries: Entry[] }) {
   return (
-    <section className="schedule">
-      <h2>
-        <span className="mono">{String(no).padStart(2, "0")}</span>
-        {title}
-      </h2>
-      <table>
-        <tbody>
-          {entries.map((entry) => (
-            <tr key={`${entry.period}-${entry.title}`}>
-              {hasPeriod ? (
-                <th scope="row" className="mono">
-                  {entry.period ?? "—"}
-                </th>
-              ) : null}
-              <td>
-                <strong>{entry.title}</strong>
-                {entry.text ? <p>{entry.text}</p> : null}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <section className="section">
+      <h2 className="section__title">{title}</h2>
+      <dl className="spec">
+        {entries.map((entry) => (
+          <div key={`${entry.period}-${entry.title}`}>
+            <dt className="num">{entry.period ?? ""}</dt>
+            <dd>
+              <strong>{entry.title}</strong>
+              {entry.text ? <p className="spec__sub">{entry.text}</p> : null}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }
