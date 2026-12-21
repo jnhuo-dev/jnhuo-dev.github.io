@@ -877,3 +877,21 @@ ol {
 .card--text:hover {
   background: #eeeeee;
 }
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: var(--line-ink);
+  font-size: 0.95rem;
+}
+
+.prose th,
+.prose td {
+  padding: 10px 12px 10px 0;
+  border-bottom: var(--line);
+  text-align: left;
+}
+
+.prose th {
+  font-weight: 600;
+}
