@@ -248,14 +248,16 @@ ol {
 .card__image {
   overflow: hidden;
   aspect-ratio: 4 / 3;
+  border: var(--line);
   border-radius: 14px;
-  background: var(--card);
+  background: #fff;
 }
 
+/* 이미지 전체가 보이도록 자르지 않고 칸 안에 맞춘다 */
 .card__image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.4s ease;
 }
 
@@ -366,8 +368,11 @@ ol {
   background: var(--card);
 }
 
+/* 작은 화면 캡처가 억지로 커지지 않게, 원래 크기까지만 키운다 */
 .fig__frame img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
 }
 
 .fig figcaption {
@@ -871,4 +876,38 @@ ol {
 
 .card--text:hover {
   background: #eeeeee;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: var(--line-ink);
+  font-size: 0.95rem;
+}
+
+.prose th,
+.prose td {
+  padding: 10px 12px 10px 0;
+  border-bottom: var(--line);
+  text-align: left;
+}
+
+.prose th {
+  font-weight: 600;
+}
+
+.prose pre {
+  overflow-x: auto;
+  padding: 18px 20px;
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+  white-space: pre;
 }

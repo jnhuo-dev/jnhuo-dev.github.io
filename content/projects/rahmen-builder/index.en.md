@@ -4,15 +4,38 @@ type: Revit add-in
 role: Personal project
 captions:
   cover.jpg: The generated model
-  image-01.png: The add-in window
+  image-01.png: Alignment tab — pick a Revit alignment, enter start/end points, or import from Excel
+  image-02.png: Cross-section tab — widths, cross slope and pavement input with cross-section and plan previews
 
 links:
   Video: https://youtu.be/SzTxaLrD29E
 ---
 
-Rahmen Builder is a Revit add-in for automatically modeling rigid-frame (rahmen) bridges. Enter a road alignment and section dimensions, and it builds a full bridge as a 3D model, from the slab to the wing walls and approach slabs.
+Rahmen Builder is a Revit add-in for modeling rigid-frame (rahmen) bridges. Enter a road alignment and section dimensions, and it builds a full bridge as a 3D model, from the slab to the wing walls and approach slabs.
 
-This write-up is less about features and more about **how it was built**. Since I started it in April 2025, the code structure has changed three times: a period when every file sat in one folder, a period of splitting files into folders by kind, and today's structure built on MVVM. Each change had the same trigger. The code was getting harder to change, and each time I first asked "why is it hard?"
+I started it in April 2025, and after three rounds of restructuring it reached its current form in December. [Culvert Builder](#/projects/culvert-builder) is built on the same structure.
+
+## What it builds
+
+- **Superstructure**: slab, pavement, barriers
+- **Substructure**: abutments, foundations (lean concrete, piles), haunches and brackets, piers
+- **Attachments**: wing walls, approach slabs
+
+## How it's used
+
+1. **Set the alignment** — pick a line object in the Revit project, enter start and end coordinates, or import start and end stations from Excel. The alignment's shape and true length appear right away.
+2. **Enter the sections** — enter left and right widths and cross slopes, Z offset, start and end skew, pavement thickness and material, then set per-member dimensions in the Abutment, Foundation, Pier, Wing Wall and Approach Slab tabs. Clicking an input highlights that dimension in orange in the preview on the right.
+3. **Generate** — choose how to create it (e.g. DirectShape) and press "Build entire bridge." You can also build only the members you need.
+
+Inputs can be exported to and imported from Excel to reuse them on another site.
+
+## One button gets you a model
+
+If a first-time user faces empty inputs and has to figure out what to enter first, they push back before they even try the tool. So I made it possible to press the generate button without changing a single value and still get a model. You see the result first, then change only the values you need.
+
+## How it was built
+
+From here on, this write-up is less about features and more about **how it was built**. Since I started it in April 2025, the code structure has changed three times: a period when every file sat in one folder, a period of splitting files into folders by kind, and today's structure built on MVVM. Each change had the same trigger. The code was getting harder to change, and each time I first asked "why is it hard?"
 
 ## Breaking the bridge into members
 
