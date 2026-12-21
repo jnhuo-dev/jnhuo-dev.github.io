@@ -366,8 +366,11 @@ ol {
   background: var(--card);
 }
 
+/* 작은 화면 캡처가 억지로 커지지 않게, 원래 크기까지만 키운다 */
 .fig__frame img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
 }
 
 .fig figcaption {
