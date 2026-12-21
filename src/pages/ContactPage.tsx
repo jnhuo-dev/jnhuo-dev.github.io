@@ -1,21 +1,24 @@
-import { profile, useDocumentTitle } from "../lib/content";
+import { useDocumentTitle, useProfile } from "../lib/content";
+import { useLang } from "../lib/i18n";
 
 export default function ContactPage() {
-  useDocumentTitle("연락");
+  const profile = useProfile();
+  const { t } = useLang();
+  useDocumentTitle(t("contact_title"));
 
   return (
     <article>
       <header className="page-head">
-        <h1>연락</h1>
+        <h1>{t("contact_title")}</h1>
         {profile.contactNote ? <p className="page-head__lead">{profile.contactNote}</p> : null}
       </header>
 
       <section className="section">
-        <h2 className="section__title">연락처</h2>
+        <h2 className="section__title">{t("contact_section")}</h2>
         <dl className="spec spec--contact">
           {profile.email ? (
             <div>
-              <dt>이메일</dt>
+              <dt>{t("email")}</dt>
               <dd>
                 <a href={`mailto:${profile.email}`}>{profile.email}</a>
               </dd>

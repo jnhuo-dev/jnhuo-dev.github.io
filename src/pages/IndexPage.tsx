@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
-import type { Project } from "virtual:content";
-import { profile, projectGroups, useDocumentTitle } from "../lib/content";
+import { useDocumentTitle, useProfile, useProjectGroups, type LocalProject } from "../lib/content";
+import { useLang } from "../lib/i18n";
 
 export default function IndexPage() {
   useDocumentTitle();
+  const profile = useProfile();
+  const projectGroups = useProjectGroups();
 
   return (
     <>
@@ -31,7 +33,9 @@ export default function IndexPage() {
   );
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project }: { project: LocalProject }) {
+  const { t } = useLang();
+
   return (
     <Link to={`/projects/${project.slug}`} className="card">
       <div className="card__image">
@@ -39,14 +43,14 @@ function ProjectCard({ project }: { project: Project }) {
           <img src={project.cover.src} alt="" loading="lazy" decoding="async" />
         ) : (
           <div className="placeholder">
-            <span>이미지 준비 중</span>
+            <span>{t("image_pending")}</span>
           </div>
         )}
       </div>
       <div className="card__body">
         <h3 className="card__title">
           {project.title}
-          {project.draft ? <span className="badge">초안</span> : null}
+          {project.draft ? <span className="badge">{t("draft")}</span> : null}
         </h3>
         {project.summary ? <p className="card__summary">{project.summary}</p> : null}
         <p className="card__meta">

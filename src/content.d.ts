@@ -49,6 +49,21 @@ declare module "virtual:content" {
     /** 본문이 길면 글 읽기 중심 레이아웃 */
     long: boolean;
     links: ProjectLink[];
+    /** index.en.md에서 읽은 영어 글. 없는 항목은 한국어를 쓴다. */
+    en?: ProjectText;
+  };
+
+  export type ProjectText = {
+    title?: string;
+    type?: string;
+    role?: string;
+    summary?: string;
+    award?: string;
+    /** 이미지 파일 이름 → 영어 캡션 */
+    captions?: Record<string, string>;
+    links?: ProjectLink[];
+    videos?: Video[];
+    html?: string;
   };
 
   export type Entry = {
@@ -72,7 +87,25 @@ declare module "virtual:content" {
     experience: Entry[];
     certificates: Entry[];
     awards: Entry[];
-    skills: { group: string; items: string[] }[];
+    skills: Skill[];
+    /** index.en.md에서 읽은 영어 글. 없는 항목은 한국어를 쓴다. */
+    en?: ProfileText;
+  };
+
+  export type Skill = { group: string; items: string[] };
+
+  export type ProfileText = {
+    name?: string;
+    role?: string;
+    intro?: string;
+    contactNote?: string;
+    html?: string;
+    career?: Entry[];
+    education?: Entry[];
+    experience?: Entry[];
+    certificates?: Entry[];
+    awards?: Entry[];
+    skills?: Skill[];
   };
 
   export const categories: Category[];

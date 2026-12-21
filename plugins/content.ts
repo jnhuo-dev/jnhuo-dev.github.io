@@ -3,6 +3,7 @@
  *
  * content/projects/<폴더>/index.md  → 프로젝트 1개 (폴더 안의 이미지는 자동 연결)
  * content/profile/index.md          → 소개 페이지
+ * 같은 폴더의 index.en.md             → 영어 버전 (있으면 EN 버튼에서 사용, 없으면 한국어를 보여줌)
  *
  * 필수값이 빠지거나 형식이 틀리면 어느 파일이 문제인지 알려주고 빌드를 멈춘다.
  */
@@ -12,7 +13,7 @@ import { imageSize } from "image-size";
 import { Marked } from "marked";
 import { parse as parseYaml } from "yaml";
 import type { Plugin } from "vite";
-import type { Category, Entry, Figure, Profile, Project, ProjectLink, Video } from "virtual:content";
+import type { Category, Entry, Figure, Profile, ProfileText, Project, ProjectLink, ProjectText, Video } from "virtual:content";
 
 const VIRTUAL_ID = "virtual:content";
 const RESOLVED_ID = `\0${VIRTUAL_ID}`;
@@ -30,6 +31,13 @@ const PROJECT_KEYS = [
   "title", "category", "year", "type", "role", "tools", "summary", "award",
   "featured", "draft", "order", "cover", "captions", "links",
 ];
+// index.en.md에 쓸 수 있는 항목 (나머지는 한국어 파일 값을 그대로 쓴다)
+const PROJECT_EN_KEYS = ["title", "type", "role", "summary", "award", "captions", "links"];
+const PROFILE_EN_KEYS = [
+  "name", "role", "intro", "description", "contactNote",
+  "career", "education", "experience", "certificates", "awards", "skills",
+];
+
 const TEMPLATE_TITLE = "작업 이름";
 const TEMPLATE_SUMMARY = "목록과 미리보기에 나오는 한 줄 설명";
 // 본문이 이보다 길면(공백 제외 글자 수) 글 읽기 중심 레이아웃을 쓴다.
@@ -215,6 +223,15 @@ function loadProjects(ctx: Ctx, dir: string): Project[] {
       coverName = images.find((name) => /^cover\./i.test(name)) ?? images.find((name) => !usedInBody.has(name));
     }
 
+    const en = loadProjectEn(ctx, folder, images);
+    // 영어 링크 이름이 있으면 영상 제목도 영어로
+    if (en?.links) {
+      en.videos = videos.map((video) => ({
+        ...video,
+        label: en.links!.find((link) => youtube(link.url)?.src === video.src)?.label ?? video.label,
+      }));
+    }
+
     loaded.push({
       slug: entry.name,
       no: "",
@@ -234,6 +251,7 @@ function loadProjects(ctx: Ctx, dir: string): Project[] {
       html,
       long: html.replace(/<[^>]+>/g, "").replace(/\s+/g, "").length > LONG_TEXT,
       links,
+      en,
       sortYear: Math.max(...years.map(Number)),
       order: optionalString(data.order) ? Number(data.order) || 0 : Number.MAX_SAFE_INTEGER,
     });
@@ -250,6 +268,26 @@ function loadProjects(ctx: Ctx, dir: string): Project[] {
     });
   }
   return sorted;
+}
+
+function loadProjectEn(ctx: Ctx, folder: string, images: string[]): ProjectText | undefined {
+  const file = findFile(folder, "index.en.md");
+  if (!file) return undefined;
+
+  const { data, body } = readFrontmatter(ctx, file);
+  warnUnknownKeys(ctx, file, data, PROJECT_EN_KEYS);
+  const captions = asStringMap(ctx, file, data.captions, "captions");
+
+  return {
+    title: optionalString(data.title),
+    type: optionalString(data.type),
+    role: optionalString(data.role),
+    summary: optionalString(data.summary),
+    award: optionalString(data.award),
+    captions: Object.keys(captions).length > 0 ? captions : undefined,
+    links: data.links != null ? asLinks(ctx, file, data.links) : undefined,
+    html: body.trim() ? renderMarkdown(ctx, file, folder, images, body, new Set(), new Set()) : undefined,
+  };
 }
 
 /* ───────── profile ───────── */
@@ -279,10 +317,38 @@ function loadProfile(ctx: Ctx, dir: string): Profile {
     experience: asEntries(ctx, file, data.experience, "experience"),
     certificates: asEntries(ctx, file, data.certificates, "certificates"),
     awards: asEntries(ctx, file, data.awards, "awards"),
-    skills: Object.entries(asObject(ctx, file, data.skills, "skills")).map(([group, items]) => ({
-      group,
-      items: asStringList(ctx, file, items, `skills.${group}`),
-    })),
+    skills: asSkills(ctx, file, data.skills),
+    en: loadProfileEn(ctx, dir, images),
+  };
+}
+
+function asSkills(ctx: Ctx, file: string, value: unknown) {
+  return Object.entries(asObject(ctx, file, value, "skills")).map(([group, items]) => ({
+    group,
+    items: asStringList(ctx, file, items, `skills.${group}`),
+  }));
+}
+
+function loadProfileEn(ctx: Ctx, dir: string, images: string[]): ProfileText | undefined {
+  const file = findFile(dir, "index.en.md");
+  if (!file) return undefined;
+
+  const { data, body } = readFrontmatter(ctx, file);
+  warnUnknownKeys(ctx, file, data, PROFILE_EN_KEYS);
+  const entries = (key: string) => (data[key] != null ? asEntries(ctx, file, data[key], key) : undefined);
+
+  return {
+    name: optionalString(data.name),
+    role: optionalString(data.role),
+    intro: optionalString(data.intro),
+    contactNote: optionalString(data.contactNote),
+    html: body.trim() ? renderMarkdown(ctx, file, dir, images, body, new Set(), new Set()) : undefined,
+    career: entries("career"),
+    education: entries("education"),
+    experience: entries("experience"),
+    certificates: entries("certificates"),
+    awards: entries("awards"),
+    skills: data.skills != null ? asSkills(ctx, file, data.skills) : undefined,
   };
 }
 
