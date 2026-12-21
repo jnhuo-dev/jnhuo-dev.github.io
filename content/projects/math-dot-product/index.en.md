@@ -6,7 +6,7 @@ links:
   Notion (Korean): https://app.notion.com/p/43595d5f190d800d907ed70f57db10c8
 ---
 
-Notes on chapter 2, "Vectors: representing data," of *AI 시대 수학 펀더멘탈* (Math Fundamentals for the AI Era). The previous note is the [introduction](#/projects/math-fundamentals-intro).
+Notes on chapter 2, "Vectors: representing data," of *AI 시대 수학 펀더멘탈* (Math Fundamentals for the AI Era).
 
 ## Vectors and points
 

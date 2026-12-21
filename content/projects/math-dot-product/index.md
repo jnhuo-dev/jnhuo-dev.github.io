@@ -8,7 +8,7 @@ links:
   Notion 원문: https://app.notion.com/p/43595d5f190d800d907ed70f57db10c8
 ---
 
-『AI 시대 수학 펀더멘탈』 2장 "벡터, 데이터를 표현하다"를 읽고 정리한 노트. 앞 글은 [시작하는 글](#/projects/math-fundamentals-intro).
+『AI 시대 수학 펀더멘탈』 2장 "벡터, 데이터를 표현하다"를 읽고 정리한 노트.
 
 ## 벡터와 점
 
