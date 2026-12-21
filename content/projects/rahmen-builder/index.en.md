@@ -4,7 +4,8 @@ type: Revit add-in
 role: Personal project
 captions:
   cover.jpg: The generated model
-  image-01.png: The add-in window
+  image-01.png: Alignment tab — pick a Revit alignment, enter start/end points, or import from Excel
+  image-02.png: Cross-section tab — widths, cross slope and pavement input with cross-section and plan previews
 
 links:
   Video: https://youtu.be/SzTxaLrD29E
@@ -22,9 +23,11 @@ I started it in April 2025, and after three rounds of restructuring it reached i
 
 ## How it's used
 
-1. **Enter the alignment and sections** — set the road alignment, then enter section dimensions and materials for each member.
-2. **Generate** — build everything at once with Build All, or build only what you need with the Cross Section, Abutment, Foundation, Pier and Wing Wall buttons.
-3. **Save** — export and import inputs as a JSON file to reuse them on another site.
+1. **Set the alignment** — pick a line object in the Revit project, enter start and end coordinates, or import start and end stations from Excel. The alignment's shape and true length appear right away.
+2. **Enter the sections** — enter left and right widths and cross slopes, Z offset, start and end skew, pavement thickness and material, then set per-member dimensions in the Abutment, Foundation, Pier, Wing Wall and Approach Slab tabs. Clicking an input highlights that dimension in orange in the preview on the right.
+3. **Generate** — choose how to create it (e.g. DirectShape) and press "Build entire bridge." You can also build only the members you need.
+
+Inputs can be exported to and imported from Excel to reuse them on another site.
 
 ## One button gets you a model
 
