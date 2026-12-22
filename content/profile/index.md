@@ -4,7 +4,7 @@
 name: 박준호
 nameEn: PARK JUN HO
 role: Revit · Rhino · API · coding · 토목BIM · 건축BIM     # 탭 제목, 상단, 표제란
-intro: 건축공학을 전공하고 설계와 BIM 실무를 거쳐, 지금은 Revit 안에서 반복되는 일을 줄이는 도구를 만듭니다.    # 홈 첫 문장
+intro: 건축공학을 전공하고 건축설계와 BIM 실무를 거쳐, 현재는 토목 엔지니어링 분야에서 Revit Add-in을 개발하며 설계 및 BIM 업무의 자동화와 효율화를 고민하고 있습니다.    # 홈 첫 문장
 # 카톡·링크드인 링크 미리보기와 검색 결과에 나오는 설명 (없으면 intro를 씀)
 description: 건설업의 디지털 전환 흐름 속에서 BIM을 발판으로 삼아, 장기적으로는 3D Geometry와 Computational Design 역량을 키우고 있는 사람
 email: jnhuo0951@gmail.com
