@@ -37,6 +37,16 @@ If a first-time user faces empty inputs and has to figure out what to enter firs
 
 From here on, this write-up is less about features and more about **how it was built**. Since I started it in April 2025, the code structure has changed three times: a period when every file sat in one folder, a period of splitting files into folders by kind, and today's structure built on MVVM. Each change had the same trigger. The code was getting harder to change, and each time I first asked "why is it hard?"
 
+## A rough start, and starting over
+
+When I was first assigned the rigid-frame bridge work, I didn't know where to begin. I didn't know civil engineering well. I managed to put something together, but it didn't do well in the first review.
+
+Determined to do better, I started over from scratch. This time I didn't jump straight into code. I first worked out the logic in **Rhino and Grasshopper, the tools I was most confident with.** I connected components one by one while checking visually how sections sit along the alignment and what each member is referenced to. Throughout the definition I left notes like "need a utility method for this in C#." Then I translated that tested logic into C# code.
+
+![A rigid-frame bridge model built along curved alignments in Grasshopper](image-03.jpg)
+
+![The Grasshopper definition that holds the bridge generation logic](image-04.jpg)
+
 ## Breaking the bridge into members
 
 Looking at the bridge as one lump, I couldn't tell where to start. So before writing any code, I broke it down into members.

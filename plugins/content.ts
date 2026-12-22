@@ -421,7 +421,7 @@ function renderMarkdown(
           src = imageToken(ctx, path.join(folder, name));
         }
         const caption = text ? `<span class="inline-fig__caption">${escapeHtml(text)}</span>` : "";
-        return `<span class="inline-fig"><img src="${src}" alt="${escapeHtml(text)}" loading="lazy">${caption}</span>`;
+        return `<span class="inline-fig"><a href="${src}" target="_blank" rel="noreferrer" title="원본 크기로 보기"><img src="${src}" alt="${escapeHtml(text)}" loading="lazy"></a>${caption}</span>`;
       },
       link({ href, tokens }) {
         const label = this.parser.parseInline(tokens);

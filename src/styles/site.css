@@ -911,3 +911,8 @@ ol {
   font-size: inherit;
   white-space: pre;
 }
+
+.prose .inline-fig a {
+  display: block;
+  text-decoration: none;
+}
