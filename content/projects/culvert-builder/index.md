@@ -12,6 +12,8 @@ captions:
   cover.jpg: 모델링 결과물
   image-01.png: 선형 Data 탭 — Revit 선형 선택, 시점·종점 입력, 엑셀 불러오기
   image-02.png: 횡단면 탭 — 치수 입력과 횡단면·평면 미리보기
+  image-03.jpg: 모델링 결과물 — 2련 암거
+  image-04.jpg: 모델링 결과물 — 1련 암거
 ---
 
 Culvert Builder는 박스 암거를 모델링하는 Revit 애드인이다. 선형을 만들거나 불러온 뒤 단면 치수를 입력하면, 그 선형을 따라 암거 본체와 주변 구조물을 3D 모델로 만들어 준다.

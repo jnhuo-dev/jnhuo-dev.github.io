@@ -12,6 +12,8 @@ captions:
   cover.jpg: 모델링 결과물
   image-01.png: 선형 Data 탭 — Revit 선형 선택, 시점·종점 입력, 엑셀 불러오기
   image-02.png: 횡단면 탭 — 폭·편경사·포장층 입력과 횡단면·평면 미리보기
+  image-05.jpg: 모델링 결과물 — 단경간 라멘교
+  image-06.jpg: 모델링 결과물 — 2경간 라멘교
 
 links:
   영상: https://youtu.be/SzTxaLrD29E
