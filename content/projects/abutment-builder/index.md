@@ -1,6 +1,6 @@
 ---
 title: 교량 교대(Abutment) 자동 모델링 Revit 애드인
-category: bim
+category: development
 year: 2026
 summary: 치수를 입력하거나 엑셀로 불러오면 교량 교대의 3D 모델을 부재별로 만들어 주는 Revit 애드인 기능.
 type: Revit 애드인
