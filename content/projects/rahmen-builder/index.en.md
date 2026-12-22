@@ -6,6 +6,8 @@ captions:
   cover.jpg: The generated model
   image-01.png: Alignment tab — pick a Revit alignment, enter start/end points, or import from Excel
   image-02.png: Cross-section tab — widths, cross slope and pavement input with cross-section and plan previews
+  image-05.jpg: Generated model — single-span bridge
+  image-06.jpg: Generated model — two-span bridge
 
 links:
   Video: https://youtu.be/SzTxaLrD29E

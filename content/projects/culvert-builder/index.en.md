@@ -6,6 +6,8 @@ captions:
   cover.jpg: The generated model
   image-01.png: Alignment tab — pick a Revit alignment, enter start/end points, or import from Excel
   image-02.png: Cross-section tab — dimension input with cross-section and plan previews
+  image-03.jpg: Generated model — twin-cell culvert
+  image-04.jpg: Generated model — single-cell culvert
 ---
 
 Culvert Builder is a Revit add-in for modeling box culverts. Create or import an alignment, enter the section dimensions, and it builds the culvert body and the structures around it as a 3D model along that alignment.
