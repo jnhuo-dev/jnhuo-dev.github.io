@@ -1,7 +1,7 @@
 ---
 title: 복합건축물 BIM 모델링
 category: bim
-year: 2024
+year: 2023
 summary: BIL40 수준의 복합건축물 BIM 모델로 공사 전 실시도면을 검토해, 10차례 보고서로 오류·간섭·누락·상이 약 350건을 찾아낸 프로젝트.
 type: 건축 BIM
 role: 구조 BIM, 창호 패밀리 제작, 검토보고서·룸 ID 자동화 적용
