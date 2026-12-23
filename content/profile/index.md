@@ -26,7 +26,7 @@ career:
 education:
   - period: 2016.03 – 2022.02
     title: 서울과학기술대학교 
-    text: 건축학부 건축공학 전공
+    text: 건축학부 건축공학 전공 · 학점 4.03/4.5
 
 # 경력: 최근 것부터
 experience:

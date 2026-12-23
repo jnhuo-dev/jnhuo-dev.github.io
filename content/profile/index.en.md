@@ -20,7 +20,7 @@ career:
 education:
   - period: 2016.03 – 2022.02
     title: Seoul National University of Science and Technology
-    text: School of Architecture, Architectural Engineering
+    text: School of Architecture, Architectural Engineering · GPA 4.03/4.5
 
 experience:
   - period: 2025.01 – Present
