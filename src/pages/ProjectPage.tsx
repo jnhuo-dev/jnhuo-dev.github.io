@@ -127,11 +127,7 @@ export default function ProjectPage() {
       {project.pdfs.length > 0 ? (
         <section className="section">
           <h2 className="section__title">{t("section_pdf")}</h2>
-          <div className="figs">
-            {project.pdfs.map((pdf) => (
-              <PdfView key={pdf.name} pdf={pdf} title={project.title} />
-            ))}
-          </div>
+          <PdfView key={project.slug} pdfs={project.pdfs} title={project.title} />
         </section>
       ) : null}
 

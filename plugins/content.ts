@@ -195,6 +195,7 @@ function loadProjects(ctx: Ctx, dir: string): Project[] {
     }
 
     const images = listImages(folder);
+    const pdfs = listFiles(folder, PDF_RE);
     const usedInBody = new Set<string>();
     const videosInBody = new Set<string>();
     const html = renderMarkdown(ctx, file, folder, images, body, usedInBody, videosInBody);
@@ -211,7 +212,7 @@ function loadProjects(ctx: Ctx, dir: string): Project[] {
     // 캡션은 확장자가 달라도(image-01.jpg ↔ image-01.png) 같은 이름이면 연결한다.
     const captions = asStringMap(ctx, file, data.captions, "captions");
     for (const name of Object.keys(captions)) {
-      if (!matchImage(images, stripExt(name))) ctx.warn(`${relPath(ctx, file)}: captions의 "${name}" 이미지를 폴더에서 찾을 수 없습니다.`);
+      if (!matchImage([...images, ...pdfs], stripExt(name))) ctx.warn(`${relPath(ctx, file)}: captions의 "${name}" 파일을 폴더에서 찾을 수 없습니다.`);
     }
     const captionFor = (name: string) =>
       captions[name] ??
@@ -258,9 +259,10 @@ function loadProjects(ctx: Ctx, dir: string): Project[] {
       cover: coverName ? figure(coverName) : undefined,
       figures: images.filter((name) => name !== coverName && !usedInBody.has(name)).map(figure),
       videos,
-      pdfs: listFiles(folder, PDF_RE).map((name) => ({
+      pdfs: pdfs.map((name) => ({
         src: assetToken(ctx, path.join(folder, name)),
         name,
+        caption: captionFor(name),
         size: fs.statSync(path.join(folder, name)).size,
       })),
       html,

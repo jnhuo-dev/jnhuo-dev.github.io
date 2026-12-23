@@ -25,6 +25,8 @@ declare module "virtual:content" {
   export type Pdf = {
     src: string;
     name: string;
+    /** 화면에 보이는 제목. captions에서 읽는다. */
+    caption?: string;
     /** 바이트 */
     size: number;
   };
@@ -72,7 +74,7 @@ declare module "virtual:content" {
     summary?: string;
     award?: string;
     tags?: string[];
-    /** 이미지 파일 이름 → 영어 캡션 */
+    /** 이미지·PDF 파일 이름 → 영어 캡션 */
     captions?: Record<string, string>;
     links?: ProjectLink[];
     videos?: Video[];
