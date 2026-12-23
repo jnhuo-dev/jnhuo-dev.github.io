@@ -10,6 +10,7 @@ export default function ProfilePage() {
   const schedules: [string, Entry[]][] = [
     [t("career"), profile.career],
     [t("experience"), profile.experience],
+    [t("early_experience"), profile.earlyExperience],
     [t("education"), profile.education],
     [t("certificates"), profile.certificates],
     [t("awards"), profile.awards],
@@ -71,7 +72,12 @@ function Schedule({ title, entries }: { title: string; entries: Entry[] }) {
       <dl className="spec">
         {entries.map((entry) => (
           <div key={`${entry.period}-${entry.title}`}>
-            <dt className="num">{entry.period ?? ""}</dt>
+            {/* 기간이 여러 개면(쉼표로 구분) 한 줄에 하나씩 */}
+            <dt className="num">
+              {entry.period?.split(/,\s*/).map((period) => (
+                <div key={period}>{period}</div>
+              ))}
+            </dt>
             <dd>
               <strong>{entry.title}</strong>
               {entry.text ? <p className="spec__sub">{entry.text}</p> : null}

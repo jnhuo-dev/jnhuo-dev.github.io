@@ -100,6 +100,8 @@ declare module "virtual:content" {
     career: Entry[];
     education: Entry[];
     experience: Entry[];
+    /** 인턴·계약직·단기 근무 */
+    earlyExperience: Entry[];
     certificates: Entry[];
     awards: Entry[];
     skills: Skill[];
@@ -118,6 +120,7 @@ declare module "virtual:content" {
     career?: Entry[];
     education?: Entry[];
     experience?: Entry[];
+    earlyExperience?: Entry[];
     certificates?: Entry[];
     awards?: Entry[];
     skills?: Skill[];

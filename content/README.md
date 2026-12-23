@@ -76,7 +76,7 @@ links:
 
 - 쓸 수 있는 항목: `title`, `summary`, `type`, `role`, `award`, `captions`, `links` 와 본문. 연도·분류·도구·이미지는 한국어 파일 것을 같이 씁니다.
 - `index.en.md`가 없거나 본문이 비어 있으면, EN에서는 한국어 본문 위에 "아직 영어 버전이 없다"는 안내가 나옵니다.
-- 소개 페이지는 `profile/index.en.md`에 `name`, `role`, `intro`, `contactNote`, `career`, `education`, `experience`, `certificates`, `awards`, `skills`, 본문을 쓸 수 있습니다.
+- 소개 페이지는 `profile/index.en.md`에 `name`, `role`, `intro`, `contactNote`, `career`, `education`, `experience`, `earlyExperience`(인턴·계약직·단기 근무), `certificates`, `awards`, `skills`, 본문을 쓸 수 있습니다.
 
 ## 본문 쓰는 법
 
