@@ -9,7 +9,7 @@ captions:
   image-03.jpg: Graphic overrides, copy/paste review values, review type selection, room ID generator
 ---
 
-A Revit add-in that makes automated review report writing ([BIM Review Report Automation](#/projects/bim-report-automation)) easier to use in real projects. Everything is written in C# with the Revit API, and features that need a lot of input get a WinForms window. The features are split into four groups on the ribbon.
+A Revit add-in that makes automated review report writing ([BIM Review Report Automation](#/projects/bim-report-automation)) easier to use in real projects. I developed it over five months, from November 2023 to March 2024. Everything is written in C# with the Revit API, and features that need a lot of input get a WinForms window. The features are split into four groups on the ribbon.
 
 ## Modeling
 
@@ -34,3 +34,11 @@ A Revit add-in that makes automated review report writing ([BIM Review Report Au
 ## Public Procurement Service
 
 - **Room ID generator** — generates room IDs from the "Facility classification" value following the PPS *Facility Project BIM Guidelines v2.1*, and flags rooms that are missing a value
+
+## My role and results
+
+- **Improved the review report automation system** — replaced inconvenient parameter entry with WinForms windows
+- **Cut time spent on repetitive work** — bundled repeated modeling and other Revit steps into single features
+- **Built code compliance checks** — such as height and length limits for masonry walls
+- **Kept up with frequent drawing changes** — generated room IDs to the Public Procurement Service standard with an algorithm
+- **Underlying knowledge** — an understanding of building regulations

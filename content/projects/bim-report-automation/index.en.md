@@ -8,7 +8,9 @@ captions:
   image-02.jpg: Result 04 — generated review report, and the extra tools E2P · P2E · CSN
 ---
 
-Before, reviewers marked problem elements in Revit with revision clouds, then each person searched for those elements and wrote their own PPT review report, and someone collected everything into an Excel list again. Review items were hard to manage and had to be marked separately, so human error crept in easily.
+Before, reviewers marked problem elements in Revit with revision clouds, then each person searched for those elements and wrote their own PPT review report, and someone collected everything into an Excel list again. Review items were hard to manage and had to be marked separately, so human error crept in easily. Some items were written up twice and others were missed.
+
+To solve this, I developed an automated report system over three months, from April to June 2023, and kept refining it afterwards.
 
 In the new workflow, you only enter parameters such as the review comment, review round and reference drawing number on the element that has an issue. The algorithm handles the rest.
 
@@ -22,5 +24,12 @@ In the new workflow, you only enter parameters such as the review comment, revie
 - **E2P** (Excel to PPT) — generates the review report PPT from Excel data exported by Dynamo
 - **P2E** (PPT to Excel) — builds the Excel list from a finished, edited review report PPT
 - **CSN** — automatically renumbers review items, removing the manual edits that used to follow every number change
+
+## My role and results
+
+- **Fixed duplicate and missing items** — managed review items with review parameters and an author parameter, which made communication more efficient
+- **Established a review report system** — separated modeling work from review report work
+- **Reduced repetitive work** — identified the repetitive steps in the old workflow and built six programs to handle them, raising productivity
+- **Underlying knowledge** — an understanding of the Revit element hierarchy
 
 [JHSLab Add-in](#/projects/jhslab-addin) brings this workflow inside Revit so it is easier to use in real projects.

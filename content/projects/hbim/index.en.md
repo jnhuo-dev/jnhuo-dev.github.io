@@ -6,8 +6,14 @@ captions:
   image-01.jpg: Member modeling in Rhino and the Grasshopper tile generation algorithm
 ---
 
-Historical Building Information Modeling. Every member was made as its own family, so each family can carry its own repair history data.
+Historical Building Information Modeling. This was a BIM project for managing the repair history of cultural heritage in one place, carried out over three months from November 2022 to January 2023. Every member was made as its own family, so each family can carry its own repair history data.
 
 Member shapes were modeled in Rhino and saved as one DWG per member. Each DWG was loaded into a Revit family file to make a family, and the families were assembled in the project file.
 
-Roof tiles, the hardest part to model, were solved with Grasshopper. Draw curves that follow the outline of the roof, feed them to the algorithm, and the tiles are generated automatically. Since it only needs the outline, it can be reused on other projects.
+Roof tiles, the hardest part to model, were solved with Grasshopper. I modified an existing algorithm into a simpler tile generator and applied it to the project. Draw curves that follow the outline of the roof, feed them to the algorithm, and the tiles are generated automatically. Since it only needs the outline, it can be reused on other projects.
+
+## My role and results
+
+- **Tile generation algorithm** — simplified an existing Grasshopper algorithm and put it to use
+- **Free-form hanok members** — cut modeling time by using Rhino, which handles irregular shapes well
+- **Underlying knowledge** — an understanding of how hanok timber joints fit together
