@@ -74,24 +74,16 @@ function LangToggle() {
 }
 
 function Footer() {
-  const profile = useProfile();
-  const { lang, t } = useLang();
-  const subName = lang === "ko" ? profile.nameEn : undefined;
+  const { t } = useLang();
 
   return (
     <footer className="footer">
-      <div className="footer__name">
-        <strong>{profile.name}</strong>
-        {subName ? <span>{subName}</span> : null}
-      </div>
-      <div className="footer__meta">
-        <span className="num">
-          {t("updated")} {builtAt}
-        </span>
-        <button type="button" onClick={scrollToTop}>
-          {t("to_top")}
-        </button>
-      </div>
+      <span className="num">
+        {t("updated")} {builtAt}
+      </span>
+      <button type="button" onClick={scrollToTop}>
+        {t("to_top")}
+      </button>
     </footer>
   );
 }

@@ -162,29 +162,11 @@ ol {
   gap: 16px 40px;
   padding: 28px 0 48px;
   border-top: var(--line-bold);
+  color: var(--ink-2);
   font-size: 0.92rem;
 }
 
-.footer__name {
-  display: flex;
-  gap: 10px;
-  align-items: baseline;
-}
-
-.footer__name span {
-  color: var(--ink-3);
-  font-size: 0.82rem;
-  letter-spacing: 0.04em;
-}
-
-.footer__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-  color: var(--ink-2);
-}
-
-.footer__meta button {
+.footer button {
   padding: 0;
   border: 0;
   background: none;
@@ -193,7 +175,7 @@ ol {
   cursor: pointer;
 }
 
-.footer__meta button:hover {
+.footer button:hover {
   color: var(--accent);
 }
 
