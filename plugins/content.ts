@@ -38,7 +38,7 @@ const PROJECT_KEYS = [
 const PROJECT_EN_KEYS = ["title", "type", "role", "summary", "award", "tags", "captions", "links"];
 const PROFILE_EN_KEYS = [
   "name", "role", "intro", "description", "contactNote",
-  "career", "education", "experience", "certificates", "awards", "skills",
+  "career", "education", "experience", "earlyExperience", "certificates", "awards", "skills",
 ];
 
 const TEMPLATE_TITLE = "작업 이름";
@@ -48,7 +48,7 @@ const LONG_TEXT = 1500;
 
 const PROFILE_KEYS = [
   "name", "nameEn", "role", "intro", "description", "email", "github", "contactNote",
-  "career", "education", "experience", "certificates", "awards", "skills",
+  "career", "education", "experience", "earlyExperience", "certificates", "awards", "skills",
 ];
 
 class ContentError extends Error {}
@@ -340,6 +340,7 @@ function loadProfile(ctx: Ctx, dir: string): Profile {
     career: asEntries(ctx, file, data.career, "career"),
     education: asEntries(ctx, file, data.education, "education"),
     experience: asEntries(ctx, file, data.experience, "experience"),
+    earlyExperience: asEntries(ctx, file, data.earlyExperience, "earlyExperience"),
     certificates: asEntries(ctx, file, data.certificates, "certificates"),
     awards: asEntries(ctx, file, data.awards, "awards"),
     skills: asSkills(ctx, file, data.skills),
@@ -371,6 +372,7 @@ function loadProfileEn(ctx: Ctx, dir: string, images: string[]): ProfileText | u
     career: entries("career"),
     education: entries("education"),
     experience: entries("experience"),
+    earlyExperience: entries("earlyExperience"),
     certificates: entries("certificates"),
     awards: entries("awards"),
     skills: data.skills != null ? asSkills(ctx, file, data.skills) : undefined,

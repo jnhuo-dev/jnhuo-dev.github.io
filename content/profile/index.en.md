@@ -7,7 +7,7 @@ intro: I studied architectural engineering, worked in design and BIM, and now bu
 contactNote: I work on BIM automation, Revit add-in development, and computational design.
 
 career:
-  - period: 2019 – 2022
+  - period: 2018 – 2022
     title: Architectural design
     text: Learned the fundamentals of design through drawings and competition projects.
   - period: 2022.11 – 2024.05
@@ -32,6 +32,17 @@ experience:
   - period: 2022.11 – 2024.05
     title: DA Group Architects & Planners
     text: BIM modeler
+
+earlyExperience:
+  - period: 2022.03 – 2022.11
+    title: Space Design Lab Architects
+    text: Contract · Design drawings for a kindergarten project, Rhino 3D modeling, 3D printing
+  - period: 2021.08 – 2022.01
+    title: Hyundai Engineering & Construction
+    text: Temporary site work · As-built drawings for the Yonsei Heavy Ion Therapy Center
+  - period: 2018.09 – 2018.12, 2019.03 – 2019.06
+    title: Geo Design Architects
+    text: Intern · Revit modeling, construction drawings, rendered images and videos
 
 certificates:
   - period: 2022
