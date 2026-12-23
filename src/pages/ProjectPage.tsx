@@ -1,6 +1,7 @@
 import type { MouseEvent, ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import Fig from "../components/Fig";
+import PdfView from "../components/PdfView";
 import VideoFig from "../components/VideoFig";
 import { neighbors, useDocumentTitle, useProjects } from "../lib/content";
 import { useLang } from "../lib/i18n";
@@ -119,6 +120,17 @@ export default function ProjectPage() {
           <div>
             {project.translated ? null : <p className="note">{t("machine_note")}</p>}
           <div className="prose" onClick={onProseClick} dangerouslySetInnerHTML={{ __html: project.html }} />
+          </div>
+        </section>
+      ) : null}
+
+      {project.pdfs.length > 0 ? (
+        <section className="section">
+          <h2 className="section__title">{t("section_pdf")}</h2>
+          <div className="figs">
+            {project.pdfs.map((pdf) => (
+              <PdfView key={pdf.name} pdf={pdf} title={project.title} />
+            ))}
           </div>
         </section>
       ) : null}

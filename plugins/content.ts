@@ -1,7 +1,7 @@
 /**
  * content/ 폴더를 읽어 `virtual:content` 모듈을 만드는 Vite 플러그인.
  *
- * content/projects/<폴더>/index.md  → 프로젝트 1개 (폴더 안의 이미지는 자동 연결)
+ * content/projects/<폴더>/index.md  → 프로젝트 1개 (폴더 안의 이미지와 PDF는 자동 연결)
  * content/profile/index.md          → 소개 페이지
  * 같은 폴더의 index.en.md             → 영어 버전 (있으면 EN 버튼에서 사용, 없으면 한국어를 보여줌)
  *
@@ -18,6 +18,7 @@ import type { Category, Entry, Figure, Profile, ProfileText, Project, ProjectLin
 const VIRTUAL_ID = "virtual:content";
 const RESOLVED_ID = `\0${VIRTUAL_ID}`;
 const IMAGE_RE = /\.(jpe?g|png|webp|gif|avif|svg)$/i;
+const PDF_RE = /\.pdf$/i;
 const SLUG_RE = /^[a-z0-9][a-z0-9-]*$/;
 
 // 목록에 표시되는 순서이자 도면번호 앞글자
@@ -132,7 +133,7 @@ function generateModule(ctx: Ctx) {
     .replace(/\.$/, "");
 
   const data = JSON.stringify({ categories: CATEGORIES, projects, profile, builtAt });
-  // 이미지 자리표시자를 import한 변수로 바꿔서 Vite가 해시된 경로를 넣게 한다.
+  // 이미지·PDF 자리표시자를 import한 변수로 바꿔서 Vite가 해시된 경로를 넣게 한다.
   const body = data.replace(/__IMG_(img\d+)__/g, '" + $1 + "');
 
   return [
@@ -216,7 +217,7 @@ function loadProjects(ctx: Ctx, dir: string): Project[] {
       captions[name] ??
       Object.entries(captions).find(([key]) => stripExt(key).toLowerCase() === stripExt(name).toLowerCase())?.[1];
     const figure = (name: string): Figure => ({
-      src: imageToken(ctx, path.join(folder, name)),
+      src: assetToken(ctx, path.join(folder, name)),
       name,
       caption: captionFor(name),
       ...measure(path.join(folder, name)),
@@ -257,6 +258,11 @@ function loadProjects(ctx: Ctx, dir: string): Project[] {
       cover: coverName ? figure(coverName) : undefined,
       figures: images.filter((name) => name !== coverName && !usedInBody.has(name)).map(figure),
       videos,
+      pdfs: listFiles(folder, PDF_RE).map((name) => ({
+        src: assetToken(ctx, path.join(folder, name)),
+        name,
+        size: fs.statSync(path.join(folder, name)).size,
+      })),
       html,
       long: html.replace(/<[^>]+>/g, "").replace(/\s+/g, "").length > LONG_TEXT,
       links,
@@ -327,7 +333,7 @@ function loadProfile(ctx: Ctx, dir: string): Profile {
     email: optionalString(data.email),
     github: optionalString(data.github),
     contactNote: optionalString(data.contactNote),
-    photo: photo ? imageToken(ctx, path.join(dir, photo)) : undefined,
+    photo: photo ? assetToken(ctx, path.join(dir, photo)) : undefined,
     html: renderMarkdown(ctx, file, dir, images, body, new Set(), new Set()),
     career: asEntries(ctx, file, data.career, "career"),
     education: asEntries(ctx, file, data.education, "education"),
@@ -418,7 +424,7 @@ function renderMarkdown(
             return "";
           }
           usedInBody.add(name);
-          src = imageToken(ctx, path.join(folder, name));
+          src = assetToken(ctx, path.join(folder, name));
         }
         const caption = text ? `<span class="inline-fig__caption">${escapeHtml(text)}</span>` : "";
         return `<span class="inline-fig"><a href="${src}" target="_blank" rel="noreferrer" title="원본 크기로 보기"><img src="${src}" alt="${escapeHtml(text)}" loading="lazy"></a>${caption}</span>`;
@@ -496,7 +502,7 @@ function readFrontmatter(ctx: Ctx, file: string) {
   return { data: data as Record<string, unknown>, body: raw.slice(match[0].length) };
 }
 
-function imageToken(ctx: Ctx, absPath: string) {
+function assetToken(ctx: Ctx, absPath: string) {
   let id = ctx.importIds.get(absPath);
   if (!id) {
     id = `img${ctx.importIds.size}`;
@@ -519,9 +525,13 @@ function measure(absPath: string) {
 }
 
 function listImages(folder: string) {
+  return listFiles(folder, IMAGE_RE);
+}
+
+function listFiles(folder: string, pattern: RegExp) {
   return fs
     .readdirSync(folder)
-    .filter((name) => IMAGE_RE.test(name))
+    .filter((name) => pattern.test(name))
     .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
 }
 
