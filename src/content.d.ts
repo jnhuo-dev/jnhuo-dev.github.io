@@ -22,6 +22,15 @@ declare module "virtual:content" {
     label: string;
   };
 
+  export type Pdf = {
+    src: string;
+    name: string;
+    /** 화면에 보이는 제목. captions에서 읽는다. */
+    caption?: string;
+    /** 바이트 */
+    size: number;
+  };
+
   export type ProjectLink = {
     label: string;
     url: string;
@@ -48,6 +57,8 @@ declare module "virtual:content" {
     figures: Figure[];
     /** links에 들어 있는 유튜브 영상 (본문에 이미 넣은 영상은 제외) */
     videos: Video[];
+    /** 폴더에 들어 있는 PDF. 페이지에서 바로 볼 수 있다. */
+    pdfs: Pdf[];
     html: string;
     /** 본문이 길면 글 읽기 중심 레이아웃 */
     long: boolean;
@@ -63,7 +74,7 @@ declare module "virtual:content" {
     summary?: string;
     award?: string;
     tags?: string[];
-    /** 이미지 파일 이름 → 영어 캡션 */
+    /** 이미지·PDF 파일 이름 → 영어 캡션 */
     captions?: Record<string, string>;
     links?: ProjectLink[];
     videos?: Video[];

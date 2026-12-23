@@ -405,6 +405,57 @@ ol {
   gap: 40px;
 }
 
+.pdf__list {
+  border-top: var(--line-ink);
+}
+
+.pdf__list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: var(--line-ink);
+}
+
+.pdf__title {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+}
+
+button.pdf__title {
+  cursor: pointer;
+}
+
+button.pdf__title:hover,
+button.pdf__title[aria-pressed="true"],
+.pdf__open:hover {
+  color: var(--accent);
+}
+
+.pdf__open {
+  flex-shrink: 0;
+}
+
+.pdf__open small {
+  margin-left: 6px;
+  color: var(--ink-2);
+}
+
+.pdf iframe {
+  display: block;
+  width: 100%;
+  height: min(85vh, 1100px);
+  margin-top: 20px;
+  border: 1px solid var(--rule);
+}
+
 /* 정보 표: 항목 | 값, 줄 사이 검은 선 */
 .spec {
   border-top: var(--line-ink);

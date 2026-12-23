@@ -32,6 +32,8 @@ const STRINGS = {
     spec_links: "링크",
     spec_date: "날짜",
     spec_tags: "태그",
+    section_pdf: "PDF",
+    pdf_open: "PDF 열기",
     prev: "← 이전 작업",
     next: "다음 작업 →",
     pager_label: "이전·다음 작업",
@@ -74,6 +76,8 @@ const STRINGS = {
     spec_links: "Links",
     spec_date: "Date",
     spec_tags: "Tags",
+    section_pdf: "PDF",
+    pdf_open: "Open PDF",
     prev: "← Previous",
     next: "Next →",
     pager_label: "Previous and next project",
@@ -149,7 +153,7 @@ export function useLang() {
 
 const stem = (name: string) => name.replace(/\.[^.]+$/, "").toLowerCase();
 
-function localizeFigure(figure: Figure | undefined, captions?: Record<string, string>): Figure | undefined {
+function localizeCaption<T extends { name: string; caption?: string }>(figure: T | undefined, captions?: Record<string, string>): T | undefined {
   if (!figure || !captions) return figure;
   const match = Object.entries(captions).find(([key]) => key === figure.name || stem(key) === stem(figure.name));
   return match ? { ...figure, caption: match[1] } : figure;
@@ -170,8 +174,9 @@ export function localizeProject(project: Project, lang: Lang): Project & { trans
     links: en.links ?? project.links,
     videos: en.videos ?? project.videos,
     html: en.html ?? project.html,
-    cover: localizeFigure(project.cover, en.captions),
-    figures: project.figures.map((figure) => localizeFigure(figure, en.captions)!),
+    cover: localizeCaption(project.cover, en.captions),
+    figures: project.figures.map((figure) => localizeCaption(figure, en.captions)!),
+    pdfs: project.pdfs.map((pdf) => localizeCaption(pdf, en.captions)!),
     translated: Boolean(en.html) || !project.html,
   };
 }
