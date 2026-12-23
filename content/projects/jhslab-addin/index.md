@@ -7,7 +7,7 @@ type: Revit 애드인
 role: 기획 · 개발
 tools: [C#, Revit, Revit API, WinForms, Visual Studio]
 featured: true
-order: 2
+order: 5
 captions:
   cover.jpg: JHSLAB 리본 메뉴 — 모델링, 검사, 검토보고서 자동화, 조달청
   image-01.jpg: 레벨 값 복사·붙여넣기, 전경/배경 토글, 밝음/어두움 토글, 그리드 간격 검사, 빈 태그 삭제
