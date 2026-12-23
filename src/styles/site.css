@@ -224,6 +224,65 @@ ol {
   font-size: clamp(1rem, 1.4vw, 1.15rem);
 }
 
+/* 대표작: 이미지 | 핵심 설명, 한 줄에 하나씩 */
+.featured {
+  display: grid;
+  gap: 28px;
+  list-style: none;
+}
+
+.featured-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.featured-row__image {
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border: var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.featured-row__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+}
+
+.featured-row:hover .featured-row__image img {
+  transform: scale(1.03);
+}
+
+.featured-row__label {
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.featured-row__title {
+  margin-top: 4px;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  transition: color 0.15s;
+}
+
+.featured-row:hover .featured-row__title {
+  color: var(--accent);
+}
+
+.featured-row__text {
+  max-width: 34em;
+  margin-top: 10px;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+
 .cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -690,6 +749,24 @@ button.pdf__title[aria-pressed="true"],
   .cards {
     grid-template-columns: minmax(0, 1fr);
     gap: 36px;
+  }
+
+  .featured {
+    gap: 32px;
+  }
+
+  .featured-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .featured-row__image {
+    aspect-ratio: 16 / 9;
+  }
+
+  .featured-row__text {
+    margin-top: 6px;
+    font-size: 0.95rem;
   }
 
   .profile {

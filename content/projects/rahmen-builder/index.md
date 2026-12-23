@@ -6,7 +6,9 @@ summary: 도로 선형과 단면 치수로 라멘교 한 동을 3D 모델로 만
 type: Revit 애드인
 role: 개인 작업
 tools: [C#, WPF, Revit API]
-featured: true
+featured: 1
+featuredLabel: 문제 해결 과정
+featuredText: 두 파일에 몰려 있던 코드를 역할별 51개 파일로 나누기까지, 구조를 세 번 고쳐 온 라멘교 모델링 애드인.
 order: 1
 captions:
   cover.jpg: 모델링 결과물

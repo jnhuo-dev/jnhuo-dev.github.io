@@ -2,6 +2,8 @@
 title: BIM Review Report Automation
 summary: An automated workflow that goes from Revit parameter input all the way to a review report (PPT).
 type: Automation research
+featuredLabel: Results in practice
+featuredText: "I turned repetitive review report work into six programs and fixed the problem of duplicate and missing review items."
 captions:
   cover.jpg: The old workflow and the automated workflow
   image-01.jpg: Results 01–03 — review data in Excel, a 3D view per reviewed element, 3D view images

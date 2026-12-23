@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
-import { useDocumentTitle, useProfile, useProjectGroups, type LocalProject } from "../lib/content";
+import { useDocumentTitle, useFeaturedProjects, useProfile, useProjectGroups, type LocalProject } from "../lib/content";
 import { useLang } from "../lib/i18n";
 
 export default function IndexPage() {
   useDocumentTitle();
   const profile = useProfile();
+  const featured = useFeaturedProjects();
   const projectGroups = useProjectGroups();
+  const { t } = useLang();
 
   return (
     <>
@@ -13,6 +15,21 @@ export default function IndexPage() {
         {profile.intro ? <p className="hero__text">{profile.intro}</p> : null}
         {profile.role ? <p className="hero__role">{profile.role}</p> : null}
       </section>
+
+      {featured.length > 0 ? (
+        <section className="section" aria-labelledby="featured">
+          <h2 className="section__title" id="featured">
+            {t("featured")}
+          </h2>
+          <ul className="featured">
+            {featured.map((project) => (
+              <li key={project.slug}>
+                <FeaturedRow project={project} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {projectGroups.map((group) => (
         <section className="section" key={group.id} aria-labelledby={`group-${group.id}`}>
@@ -40,6 +57,26 @@ export default function IndexPage() {
         </section>
       ))}
     </>
+  );
+}
+
+/** 대표작: 처음 온 사람이 무엇을 봐야 하는지 바로 알 수 있게, 이미지 옆에 핵심을 적는다 */
+function FeaturedRow({ project }: { project: LocalProject }) {
+  const text = project.featuredText ?? project.summary;
+
+  return (
+    <Link to={`/projects/${project.slug}`} className="featured-row">
+      {project.cover ? (
+        <div className="featured-row__image">
+          <img src={project.cover.src} alt="" decoding="async" />
+        </div>
+      ) : null}
+      <div className="featured-row__body">
+        {project.featuredLabel ? <p className="featured-row__label">{project.featuredLabel}</p> : null}
+        <h3 className="featured-row__title">{project.title}</h3>
+        {text ? <p className="featured-row__text">{text}</p> : null}
+      </div>
+    </Link>
   );
 }
 

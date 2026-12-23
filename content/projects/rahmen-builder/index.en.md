@@ -2,6 +2,8 @@
 summary: A Revit add-in that turns a road alignment and section dimensions into a 3D model of a rigid-frame bridge, and the story of rewriting its code structure three times.
 type: Revit add-in
 role: Personal project
+featuredLabel: Solving a hard problem
+featuredText: "A bridge modeling add-in whose structure I reworked three times, from code packed into two files to 51 files divided by role."
 captions:
   cover.jpg: The generated model
   image-01.png: Alignment tab — pick a Revit alignment, enter start/end points, or import from Excel

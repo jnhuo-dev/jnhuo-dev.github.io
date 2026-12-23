@@ -5,7 +5,9 @@ year: 2023-2024
 summary: Revit 매개변수 입력부터 검토보고서(PPT) 생성까지 이어지는 자동화 흐름.
 type: 자동화 연구
 tools: [Revit, Dynamo, Python, pandas, Visual Studio, Excel, PowerPoint]
-featured: true
+featured: 3
+featuredLabel: 실무 성과
+featuredText: 반복되던 검토보고서 작업을 6개의 프로그램으로 만들고, 검토건이 중복되거나 빠지던 문제를 해결했다.
 captions:
   cover.jpg: 기존 작업 방식과 자동화 작업 방식
   image-01.jpg: 결과 01–03 — 검토 데이터 엑셀, 검토요소별 3D 뷰, 3D 뷰 이미지

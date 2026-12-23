@@ -51,7 +51,12 @@ declare module "virtual:content" {
     tools: string[];
     summary?: string;
     award?: string;
-    featured: boolean;
+    /** 홈 "대표작"에 나오는 순서. 없으면 대표작이 아니다. */
+    featured?: number;
+    /** 대표작에서 제목 위에 붙는 짧은 말. 예: 문제 해결 과정 */
+    featuredLabel?: string;
+    /** 대표작에 나오는 설명. 없으면 summary를 쓴다. */
+    featuredText?: string;
     draft: boolean;
     cover?: Figure;
     figures: Figure[];
@@ -73,6 +78,8 @@ declare module "virtual:content" {
     role?: string;
     summary?: string;
     award?: string;
+    featuredLabel?: string;
+    featuredText?: string;
     tags?: string[];
     /** 이미지·PDF 파일 이름 → 영어 캡션 */
     captions?: Record<string, string>;
