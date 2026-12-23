@@ -1,11 +1,11 @@
 ---
 title: JHSLab Add-in
 category: development
-year: 2023
+year: 2023-2024
 summary: 검토보고서 작성과 BIM 검토 업무를 돕는 Revit 도구 모음.
 type: Revit 애드인
 role: 기획 · 개발
-tools: [C#, Revit API, WinForms]
+tools: [C#, Revit, Revit API, WinForms, Visual Studio]
 featured: true
 order: 2
 captions:
@@ -15,7 +15,7 @@ captions:
   image-03.jpg: 그래픽 재지정, 검토 값 복사·붙여넣기, 검토유형 선택, 실ID 생성기
 ---
 
-자동화 방식의 검토보고서 작성([BIM 검토보고서 자동화](#/projects/bim-report-automation))을 실무에서 더 쉽게 쓸 수 있도록 만든 Revit 애드인. 모두 C#과 Revit API로 작성했고, 입력이 많은 기능에는 WinForms 창을 붙였다. 기능은 리본 메뉴에서 네 그룹으로 나눴다.
+자동화 방식의 검토보고서 작성([BIM 검토보고서 자동화](#/projects/bim-report-automation))을 실무에서 더 쉽게 쓸 수 있도록 만든 Revit 애드인. 2023년 11월부터 2024년 3월까지 5개월 동안 개발했다. 모두 C#과 Revit API로 작성했고, 입력이 많은 기능에는 WinForms 창을 붙였다. 기능은 리본 메뉴에서 네 그룹으로 나눴다.
 
 ## 모델링
 
@@ -40,3 +40,11 @@ captions:
 ## 조달청
 
 - **실ID 생성기** — 조달청 「시설사업 BIM 적용지침서 v2.1」 기준에 맞춰 '시설분류' 값으로 실ID를 자동 생성하고, 값이 빠진 룸이 있으면 알려줌
+
+## 맡은 일과 성과
+
+- **검토보고서 자동화 시스템 보완** — 불편했던 매개변수 입력 방법을 WinForms 창으로 개선
+- **반복 작업 시간 단축** — 모델링과 기타 Revit 반복 작업을 하나의 기능으로 묶어 작업 능률을 높임
+- **법규 검사 기능 구현** — 조적 벽체의 높이, 길이 기준 등을 검사
+- **잦은 도면 변경에 대응** — 조달청 기준 실ID를 알고리즘으로 생성
+- **바탕이 된 지식** — 건축법규에 대한 이해
