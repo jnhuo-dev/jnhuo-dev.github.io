@@ -177,15 +177,23 @@ ol {
   letter-spacing: 0.04em;
 }
 
-.footer__links {
+.footer__meta {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 28px;
-  list-style: none;
   color: var(--ink-2);
 }
 
-.footer__links a:hover {
+.footer__meta button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.footer__meta button:hover {
   color: var(--accent);
 }
 

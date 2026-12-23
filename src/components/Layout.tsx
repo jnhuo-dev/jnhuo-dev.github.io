@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { builtAt } from "virtual:content";
 import { navItems, useProfile } from "../lib/content";
 import { useLang, type Lang } from "../lib/i18n";
 
@@ -74,8 +75,7 @@ function LangToggle() {
 
 function Footer() {
   const profile = useProfile();
-  const { lang } = useLang();
-  const githubHandle = profile.github?.replace(/^https?:\/\/(www\.)?github\.com\//, "").replace(/\/$/, "");
+  const { lang, t } = useLang();
   const subName = lang === "ko" ? profile.nameEn : undefined;
 
   return (
@@ -84,20 +84,19 @@ function Footer() {
         <strong>{profile.name}</strong>
         {subName ? <span>{subName}</span> : null}
       </div>
-      <ul className="footer__links">
-        {profile.email ? (
-          <li>
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          </li>
-        ) : null}
-        {profile.github ? (
-          <li>
-            <a href={profile.github} target="_blank" rel="noreferrer">
-              GitHub · {githubHandle}
-            </a>
-          </li>
-        ) : null}
-      </ul>
+      <div className="footer__meta">
+        <span className="num">
+          {t("updated")} {builtAt}
+        </span>
+        <button type="button" onClick={scrollToTop}>
+          {t("to_top")}
+        </button>
+      </div>
     </footer>
   );
+}
+
+function scrollToTop() {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
 }

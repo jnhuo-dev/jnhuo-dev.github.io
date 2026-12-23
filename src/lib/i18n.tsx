@@ -50,6 +50,8 @@ const STRINGS = {
     contact_title: "연락",
     contact_section: "연락처",
     email: "이메일",
+    updated: "마지막 업데이트",
+    to_top: "맨 위로 ↑",
     machine_note: "",
   },
   en: {
@@ -95,6 +97,8 @@ const STRINGS = {
     contact_title: "Contact",
     contact_section: "Reach me",
     email: "Email",
+    updated: "Last updated",
+    to_top: "Back to top ↑",
     machine_note: "This page has no English version yet, so it is shown in Korean.",
   },
 } as const;
