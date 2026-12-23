@@ -29,6 +29,15 @@ export function useProjectGroups() {
     .filter((group) => group.projects.length > 0);
 }
 
+/** 홈 맨 위에 거는 대표작. featured 숫자 순서대로 */
+export function useFeaturedProjects() {
+  const projects = useProjects();
+  return useMemo(
+    () => projects.filter((p) => p.featured !== undefined).sort((a, b) => a.featured! - b.featured!),
+    [projects],
+  );
+}
+
 export function useProfile() {
   const { lang } = useLang();
   return useMemo(() => localizeProfile(rawProfile, lang), [lang]);

@@ -3,6 +3,8 @@ title: Building the Development Environment for Revit Add-ins
 summary: The unseen groundwork behind the features. I put the team's development environment in place piece by piece, from code structure and Git to login, multi-version builds and deployment.
 type: Development environment · Shared foundation
 role: Code restructuring, introducing Git and showing the team how to use it, login and logging system, multi-version builds, shared WPF styles, automated deployment and obfuscation, icon design
+featuredLabel: Changing how the team works
+featuredText: "Git, login, multi-version builds and automated deployment: the foundation that lets the team keep building and shipping features."
 captions:
   cover.png: Concept diagram. The add-in's features are what you see, and the development environment holds them up (the icons here are illustrative, not the actual ones)
 ---

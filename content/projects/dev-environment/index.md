@@ -6,6 +6,9 @@ summary: 기능 뒤에서 보이지 않는 토대를 만든 일. 코드 구조, 
 type: 개발 환경 · 공통 기반
 role: 코드 구조 정리, Git 도입과 사용법 공유, 로그인·로그 시스템 개발, 다중 버전 빌드, 공용 WPF 스타일, 배포 자동화와 난독화, 아이콘 디자인
 tools: [C#, WPF, MVVM, Revit API, SDK-style csproj, Git, Firebase, PowerShell, Illustrator, Rhino]
+featured: 2
+featuredLabel: 팀에 준 변화
+featuredText: Git, 로그인, 다중 버전 빌드, 배포 자동화까지. 팀이 기능을 계속 만들고 배포할 수 있는 바탕을 갖췄다.
 order: 1
 captions:
   cover.png: 개념도. 눈에 보이는 것은 애드인 기능이고, 그 아래를 개발 환경이 받친다 (그림 속 아이콘은 설명용이며 실제 아이콘이 아님)

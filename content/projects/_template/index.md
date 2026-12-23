@@ -13,7 +13,7 @@ role: 개인 작업                 # 공동 작업이면 내가 맡은 부분
 tools: [C#, Revit API]
 # award: 2019 BIM AWARDS 우수상   # 수상한 작업이면
 
-featured: false               # true면 목록에 ● 표시 (대표 작업)
+featured: false               # 홈 맨 위 "대표작"에 넣으려면 순서를 숫자로 (예: 1)
 # draft: true                 # true면 배포된 사이트에서 숨김 (작성 중일 때)
 # order: 1                    # 같은 연도끼리 순서를 정할 때 (작을수록 위)
 # cover: 03.jpg               # 대표 이미지를 직접 고를 때. 없으면 cover.jpg → 첫 번째 이미지

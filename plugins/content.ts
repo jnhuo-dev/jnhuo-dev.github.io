@@ -32,10 +32,10 @@ const CATEGORIES: Category[] = [
 
 const PROJECT_KEYS = [
   "title", "category", "year", "date", "tags", "type", "role", "tools", "summary", "award",
-  "featured", "draft", "order", "cover", "captions", "links",
+  "featured", "featuredLabel", "featuredText", "draft", "order", "cover", "captions", "links",
 ];
 // index.en.md에 쓸 수 있는 항목 (나머지는 한국어 파일 값을 그대로 쓴다)
-const PROJECT_EN_KEYS = ["title", "type", "role", "summary", "award", "tags", "captions", "links"];
+const PROJECT_EN_KEYS = ["title", "type", "role", "summary", "award", "tags", "captions", "links", "featuredLabel", "featuredText"];
 const PROFILE_EN_KEYS = [
   "name", "role", "intro", "description", "contactNote",
   "career", "education", "experience", "earlyExperience", "certificates", "awards", "skills",
@@ -183,6 +183,13 @@ function loadProjects(ctx: Ctx, dir: string): Project[] {
     const years = year.match(/\d{4}/g);
     if (!years) fail(ctx, file, `year에 연도를 써주세요. 예: 2024 또는 2023-2024 (노트는 date만 써도 됩니다) (지금 값: ${year || "없음"})`);
 
+    // 홈 맨 위 "대표작"에 나오는 순서. 비우거나 false면 대표작이 아니다.
+    const featuredValue = optionalString(data.featured);
+    const featured = featuredValue && featuredValue !== "false" ? Number(featuredValue) : undefined;
+    if (featured !== undefined && !(Number.isInteger(featured) && featured > 0)) {
+      fail(ctx, file, `featured에는 홈 대표작에 나올 순서를 숫자로 써주세요. 예: 1 (지금 값: ${featuredValue})`);
+    }
+
     const draft = asBool(data.draft);
     if (draft && ctx.isBuild) continue;
 
@@ -254,7 +261,9 @@ function loadProjects(ctx: Ctx, dir: string): Project[] {
       tools: asStringList(ctx, file, data.tools, "tools"),
       summary: optionalString(data.summary),
       award: optionalString(data.award),
-      featured: asBool(data.featured),
+      featured,
+      featuredLabel: optionalString(data.featuredLabel),
+      featuredText: optionalString(data.featuredText),
       draft,
       cover: coverName ? figure(coverName) : undefined,
       figures: images.filter((name) => name !== coverName && !usedInBody.has(name)).map(figure),
@@ -308,6 +317,8 @@ function loadProjectEn(ctx: Ctx, folder: string, images: string[]): ProjectText 
     role: optionalString(data.role),
     summary: optionalString(data.summary),
     award: optionalString(data.award),
+    featuredLabel: optionalString(data.featuredLabel),
+    featuredText: optionalString(data.featuredText),
     tags: data.tags != null ? asStringList(ctx, file, data.tags, "tags") : undefined,
     captions: Object.keys(captions).length > 0 ? captions : undefined,
     links: data.links != null ? asLinks(ctx, file, data.links) : undefined,

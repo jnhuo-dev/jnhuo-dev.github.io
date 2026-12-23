@@ -42,6 +42,7 @@ npm run new -- 새-폴더-이름
 - **공부 노트**(`notes`)는 이미지 없이 "날짜 · 제목 · 태그" 목록으로 나옵니다. `year` 대신 `date: 2026-12-21`만 써도 되고, 최신 날짜가 위로 옵니다. 주제는 `tags: [Revit API, WPF]`로 붙입니다.
 - **PDF**는 폴더에 넣기만 하면 작업 페이지에서 바로 볼 수 있습니다. 필기 노트처럼 PDF만 있으면 본문은 비워도 됩니다. 여러 개면 파일 이름 순서로 나오고, 제목은 `captions`에 `파일이름.pdf: 제목`으로 씁니다. 저장소가 공개라서, 올리기 전에 계정·이메일 같은 개인정보가 없는지 확인하세요.
 - **순서**: 분류별로 최신 연도가 위에 옵니다. 같은 연도끼리는 `order`가 작은 것이 위입니다.
+- **대표작**: 홈 맨 위에 나옵니다. `featured: 1`처럼 순서를 숫자로 쓰면 들어가고, 줄을 지우면 빠집니다. 3개 정도가 적당합니다. 제목 위의 짧은 말은 `featuredLabel`, 설명은 `featuredText`에 씁니다(없으면 `summary`가 나옵니다). 영어는 `index.en.md`에 같은 이름으로 씁니다. 대표작도 아래 분류별 목록에 그대로 나옵니다.
 - **이미지**는 jpg, png, webp를 쓸 수 있습니다. 휴대폰 사진처럼 큰 파일은 가로 1600~2000px 정도로 줄여서 올리면 사이트가 빨라집니다.
 - **대표 이미지**: `cover.jpg` → 없으면 파일 이름순 첫 번째 이미지. `cover: 03.jpg`처럼 직접 고를 수도 있습니다.
 - **수상한 작업**은 `award: 2019 BIM AWARDS 우수상`처럼 적으면 작업 페이지와 목록 미리보기에 표시됩니다.
@@ -74,7 +75,7 @@ links:
 영어 본문
 ```
 
-- 쓸 수 있는 항목: `title`, `summary`, `type`, `role`, `award`, `captions`, `links` 와 본문. 연도·분류·도구·이미지는 한국어 파일 것을 같이 씁니다.
+- 쓸 수 있는 항목: `title`, `summary`, `type`, `role`, `award`, `captions`, `links`, `featuredLabel`, `featuredText` 와 본문. 연도·분류·도구·이미지는 한국어 파일 것을 같이 씁니다.
 - `index.en.md`가 없거나 본문이 비어 있으면, EN에서는 한국어 본문 위에 "아직 영어 버전이 없다"는 안내가 나옵니다.
 - 소개 페이지는 `profile/index.en.md`에 `name`, `role`, `intro`, `contactNote`, `career`, `education`, `experience`, `earlyExperience`(인턴·계약직·단기 근무), `certificates`, `awards`, `skills`, 본문을 쓸 수 있습니다.
 

@@ -5,7 +5,6 @@ year: 2022-2023
 summary: 전통 목조건축의 부재를 하나하나 패밀리로 만들고, 기와는 알고리즘으로 생성한 HBIM 모델.
 type: 역사건축 BIM
 tools: [Revit, Rhino, Grasshopper]
-featured: true
 captions:
   cover.jpg: HBIM 모델
   image-01.jpg: Rhino 부재 모델링과 Grasshopper 기와 생성 알고리즘
