@@ -2,7 +2,7 @@
 title: 동두천 목조주택
 category: architecture
 year: 2022
-order: 3
+order: 1
 summary: 경기도 동두천의 단독주택 컨셉안. 목재로 설계한 집의 골조를 기둥, 보, 서까래까지 Rhino로 모델링하고, 도면과 모형도 만들었다.
 type: 단독주택 (컨셉안)
 role: 3D 모델링, 도면, 모형 제작 (디자인은 교수님)

@@ -4,7 +4,7 @@ summary: A redesign that divides a long kindergarten space with circles and curv
 type: Kindergarten redesign (built)
 role: 3D modeling, 3D-printed model, 2D drawings (design by my professor)
 captions:
-  cover.jpg: Final model — seen from above with the roof removed
+  cover.png: Line view of the final model — seen from above with the roof removed
 ---
 
 A kindergarten redesign I worked on at Space Design Lab from April to August 2022. My professor designed it. I was responsible for the 3D modeling in Rhino, the 3D-printed model and the 2D drawings. The project went on to construction.
@@ -21,7 +21,9 @@ The next sketch worked this composition out on the actual floor plan. Curves com
 
 ## Modeling in Rhino
 
-In Rhino, I modeled the curves of the sketch as walls, platforms and railings. The curved walls have round windows and arched openings, and a rounded deck extends outside the building. The main image at the top is the final model.
+In Rhino, I modeled the curves of the sketch as walls, platforms and railings. The curved walls have round windows and arched openings, and a rounded deck extends outside the building.
+
+![Final model with colors and materials on the floors and walls](rhino-model.jpg)
 
 ## 3D-printed model
 
