@@ -7,7 +7,7 @@ captions:
   cover.jpg: Rhino model — the timber frame of the walls and roof
 ---
 
-A concept proposal for a single-family house in Dongducheon, worked on at Space Design Lab in 2022. My professor designed it, and I turned that design into a 3D model in Rhino, drawings and a physical model.
+A concept proposal for a single-family house in Dongducheon, developed at Space Design Lab. I worked on it from June to October 2022. My professor designed it, and I turned that design into a 3D model in Rhino, drawings and a physical model.
 
 ## Modeling the timber frame
 
