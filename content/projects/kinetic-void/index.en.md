@@ -9,6 +9,7 @@ captions:
   image-04.jpg: Plans, elevations, sections
   image-05.jpg: Model, renderings
   image-06.jpg: Architectural plan, passive systems
+  panel.webp: Final panel
 ---
 
 The standard school design drawings set in 1962 use a 7.5 m × 9 m classroom module, and Seobinggo Elementary School in Yongsan, Seoul, is no exception. Built the same way regardless of their surroundings, these schools function on their own, cut off from the neighborhood. Enrollment has dropped but the school buildings have not changed, so empty space (void) has grown.
