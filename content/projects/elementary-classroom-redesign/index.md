@@ -2,7 +2,7 @@
 title: 초등학교 꿈담교실 리디자인
 category: architecture
 year: 2022
-order: 1
+order: 3
 summary: 종이를 펼치고, 자르고, 구부린 듯한 면으로 초등학교 교실 한 칸을 다시 디자인한 프로젝트.
 type: 교실 리디자인 (계획안, 미착공)
 role: 디자인 — 컨셉 모형, 3D 모델링, 렌더링, 도면
