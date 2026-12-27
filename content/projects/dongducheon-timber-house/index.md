@@ -40,3 +40,13 @@ captions:
 ![진입로에서 본 모습 — 기존 렌더링을 Gemini(AI)로 보정](rendering-01.jpg)
 
 ![위에서 내려다본 모습 — 기존 렌더링을 Gemini(AI)로 보정](rendering-02.jpg)
+
+내부도 같은 방법으로 보정했다. 천장은 지붕의 경사를 그대로 따르고, 큰 창 너머로 테라스와 바깥 풍경이 보인다. 천창 아래에는 벽돌 벽과 유리로 둘러싸인 공간이 있다.
+
+![경사 천장 아래의 큰 창 — 기존 렌더링을 Gemini(AI)로 보정](interior-01.jpg)
+
+![위로 오르는 계단과 테라스 쪽 창 — 기존 렌더링을 Gemini(AI)로 보정](interior-02.jpg)
+
+![반대쪽에서 본 유리문과 계단 — 기존 렌더링을 Gemini(AI)로 보정](interior-03.jpg)
+
+![천창이 있는 공간 — 기존 렌더링을 Gemini(AI)로 보정](interior-04.jpg)

@@ -36,3 +36,13 @@ These are existing renderings enhanced with Gemini (Nano Banana). Material textu
 ![View from the driveway — existing rendering enhanced with Gemini (AI)](rendering-01.jpg)
 
 ![View from above — existing rendering enhanced with Gemini (AI)](rendering-02.jpg)
+
+I enhanced the interior views the same way. The ceiling follows the slope of the roof, and the large windows look out over the terrace and the landscape. Beneath the skylight is a space enclosed by a brick wall and glass.
+
+![Large windows under the sloping ceiling — existing rendering enhanced with Gemini (AI)](interior-01.jpg)
+
+![Stair leading up, and the windows on the terrace side — existing rendering enhanced with Gemini (AI)](interior-02.jpg)
+
+![Glass doors and the stair, seen from the opposite side — existing rendering enhanced with Gemini (AI)](interior-03.jpg)
+
+![The space with the skylight — existing rendering enhanced with Gemini (AI)](interior-04.jpg)
