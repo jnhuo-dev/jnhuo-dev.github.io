@@ -9,6 +9,7 @@ captions:
   image-02.jpg: Views A–F — rooftop parking, main entrance, bus stop, underground plaza, outdoor plaza, landscaped area
   image-03.jpg: BIM map, massing study, solar energy analysis, Grasshopper facade
   image-04.jpg: Architectural, structural and MEP design, BIM Server, construction simulation, clash review
+  panel.webp: Final panel
 ---
 
 A public parking facility designed with BIM. Beyond parking, we gathered programs where people can spend time into a single point to reduce wasted space, and proposed a mixed-use transfer hub that links transport facilities of different scales in three dimensions.
