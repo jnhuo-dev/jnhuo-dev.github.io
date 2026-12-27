@@ -23,7 +23,7 @@ The next sketch worked this composition out on the actual floor plan. Curves com
 
 In Rhino, I modeled the curves of the sketch as walls, platforms and railings. The curved walls have round windows and arched openings, and a rounded deck extends outside the building.
 
-![Final model](final-model.jpg)
+![Final model with colors and materials on the floors and walls](rhino-model.jpg)
 
 ## 3D-printed model
 
