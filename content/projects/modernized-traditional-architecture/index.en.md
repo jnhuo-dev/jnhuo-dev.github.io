@@ -67,7 +67,7 @@ Section 1 cuts through the courtyard, and section 2 through the interior that st
 
 ![Sections 1 and 2](sections.jpg)
 
-![Elevation](elevation.png)
+![Elevation](elevation.jpg)
 
 ## Model
 

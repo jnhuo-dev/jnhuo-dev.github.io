@@ -70,7 +70,7 @@ captions:
 
 ![단면도 1, 2](sections.jpg)
 
-![입면도](elevation.png)
+![입면도](elevation.jpg)
 
 ## 모형
 
