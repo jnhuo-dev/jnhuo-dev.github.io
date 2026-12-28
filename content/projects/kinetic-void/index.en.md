@@ -109,7 +109,3 @@ We checked the effect of the main design elements with simulation.
 ## Model
 
 ![The model from two directions — photos by a teammate](model.jpg)
-
-## My part
-
-This was a three-person team project. I did most of the production work: modeling, rendering, environmental simulation, Photoshop work, diagrams, drawings and the panel. A teammate photographed the model.
