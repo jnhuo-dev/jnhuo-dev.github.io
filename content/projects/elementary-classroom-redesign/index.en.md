@@ -4,7 +4,7 @@ summary: A redesign of a single elementary school classroom, shaped by surfaces 
 type: Classroom redesign (unbuilt proposal)
 role: Design — concept models, 3D modeling, rendering, drawings
 captions:
-  cover.jpg: Final rendering — the stair, its cylindrical landing and the arched wall
+  cover.jpg: Final rendering — the stair, its cylindrical landing and the arched wall (existing rendering enhanced with Gemini (AI))
 ---
 
 An elementary school classroom redesign I worked on at Space Design Lab from March to April 2022. I completed the design myself, but it did not go on to construction.
@@ -35,8 +35,12 @@ I then developed the model by refining the surfaces into curves. A band running 
 
 ## Final design
 
-I rendered the curved surfaces in two colors, orange and ivory. A platform by the windows sits 300 mm above the floor, and the stair landing is 1,200 mm high.
+I rendered the curved surfaces in orange. A platform by the windows sits 300 mm above the floor, and the stair landing is 1,200 mm high.
 
-![Final rendering — ivory](rendering-02.jpg)
+![Final rendering — original, before enhancement](rendering-01.jpg)
+
+The cover image and the image below are existing renderings enhanced with Gemini. Furniture, props, people and the view outside may differ from the actual design.
+
+![The classroom seen from the desk — existing rendering enhanced with Gemini (AI)](rendering-02.jpg)
 
 ![Floor plan and interior elevations of the four walls](drawing.png)
