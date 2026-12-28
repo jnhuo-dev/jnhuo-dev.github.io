@@ -50,7 +50,7 @@ certificates:
   - period: 2021
     title: Engineer Architecture
   - period: 2021
-    title: BIM Operation Specialist, Level 2
+    title: BIM Operation Specialist, Level 2 (Architecture)
   - period: 2019
     title: Craftsman Computer Aided Architectural Drawing
 

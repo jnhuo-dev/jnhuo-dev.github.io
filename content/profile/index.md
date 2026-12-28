@@ -59,7 +59,7 @@ certificates:
   - period: 2021
     title: 건축기사
   - period: 2021
-    title: BIM운용전문 2급
+    title: BIM운용전문 2급(건축)
   - period: 2019
     title: 전산응용건축제도기능사
 
