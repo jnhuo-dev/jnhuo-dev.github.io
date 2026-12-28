@@ -53,7 +53,9 @@ The form took shape over three sketches.
 
 ![Ramp and courtyard](perspective-02.jpg)
 
-The main image at the top shows the same scene as the exterior perspective, made with Gemini. Material textures and the surroundings may differ from the actual design.
+![Interior looking up from the living room — image made with Gemini (AI)](perspective-03.jpg)
+
+The main image at the top and the interior perspective were made with Gemini. Material textures and the surroundings may differ from the actual design.
 
 ## Plans
 
