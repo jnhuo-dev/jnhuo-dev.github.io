@@ -55,8 +55,6 @@ The form took shape over three sketches.
 
 ![Interior looking up from the living room — image made with Gemini (AI)](perspective-03.jpg)
 
-The main image at the top and the interior perspective were made with Gemini. Material textures and the surroundings may differ from the actual design.
-
 ## Plans
 
 On the first floor, the living room, dining room and kitchen wrap around the courtyard. The floor steps up with the slope from the living room (+0.4 m) to the kitchen (+2.1 m), so the spaces are divided without walls. The second floor holds the bedrooms and a roof terrace.
