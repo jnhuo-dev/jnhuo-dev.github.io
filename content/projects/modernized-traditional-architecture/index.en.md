@@ -21,7 +21,7 @@ The biggest difference between Eastern and Western architecture is the size of t
 
 The site is in a residential area near Eunpyeong Hanok Village in Seoul. Seen from the road it slopes by about 4°, and most neighboring buildings are only around two stories. I set out to design a house that sits well with the hanok around it and makes the slope part of the design.
 
-![Site section — a slope of about 4° and the buildings on either side](site-slope.png)
+![Site section — a slope of about 4° and the buildings on either side](site-slope.jpg)
 
 ![Massing model placed on the site model](site-model.jpg)
 
