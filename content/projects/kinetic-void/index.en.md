@@ -108,4 +108,4 @@ We checked the effect of the main design elements with simulation.
 
 ## Model
 
-![The model from two directions — photos by a teammate](model.jpg)
+![The model from two directions](model.jpg)
