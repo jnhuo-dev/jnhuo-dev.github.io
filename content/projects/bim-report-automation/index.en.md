@@ -19,6 +19,40 @@ In the new workflow, you only enter parameters such as the review comment, revie
 3. Export the 3D views as images. A view template can show only the reviewed elements in red.
 4. An executable built with Python (pandas) gathers the text and images and produces a PPT in the report format in one go.
 
+## How it works
+
+This section is based on the user manual from April 2023. The Dynamo graph has three main functions: creating 3D views of review items, exporting those views as images, and exporting the review list to Excel. Each group is named and color-coded so others can follow it. Groups that are not in use are frozen, so only the step you need runs.
+
+![The full Dynamo graph — sorting review items, filtering by round, creating 3D views, exporting images and Excel](algorithm.png)
+
+### 1. Enter the parameters
+
+On each element to review, enter the review comment, whether to include it in the report, the review round, the reference drawing date, related drawings 1 and 2, and the drawing number. Every later step reads these values.
+
+### 2. A 3D view focused on the reviewed element
+
+The graph places a box with 7,500 mm sides at the center of the element and uses it as the Section Box of the 3D view. Even in a large model, only the element and its surroundings remain visible. A view template is then applied and the reviewed element is turned red.
+
+![The 3D view graph — duplicating the view and applying the template (top), section box and color override (bottom)](view-algorithm.png)
+
+![Automatically created 3D views — the reviewed element is in red](view-result.png)
+
+### 3. An Excel list with the sentences written
+
+The graph combines the building, level, element name and review comment into a full sentence, such as "Review requested: wall (S_PW1_200) on basement level 2 of Building 201 does not match (wall thickness differs)." The drawing number, element ID, priority and review type are filled in as well.
+
+![The review list — before running (top) and after (bottom)](excel-list.png)
+
+### 4. Prepare the drawing images
+
+Drawings for the report are printed to PDF one by one with XiCAD's auto-plot feature, converted to JPG with PDF24, and placed in a set folder.
+
+### 5. Generate the report
+
+Running `ExcelToPPT.exe` places the Excel data, 3D view images and drawing images into a PPT template to produce the review report. Because it is a standalone executable, it also works on computers without Python.
+
+![An automatically generated review report](report-example.png)
+
 ## Extra tools
 
 - **E2P** (Excel to PPT) — generates the review report PPT from Excel data exported by Dynamo
