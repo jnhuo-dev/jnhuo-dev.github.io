@@ -1,7 +1,7 @@
 ---
 summary: An elementary school remodel that carves out the empty space left by falling enrollment and turns it into a library and shared spaces for the whole neighborhood.
 type: Graduation project · School remodel
-role: Team project (3 people)
+role: Team project (3 people) — modeling, rendering, environmental simulation, diagrams, drawings, panel
 captions:
   cover.jpg: West elevation seen from the schoolyard
   panel.webp: Final panel
@@ -108,4 +108,8 @@ We checked the effect of the main design elements with simulation.
 
 ## Model
 
-![The model from two directions](model.jpg)
+![The model from two directions — photos by a teammate](model.jpg)
+
+## My part
+
+This was a three-person team project. I did most of the production work: modeling, rendering, environmental simulation, Photoshop work, diagrams, drawings and the panel. A teammate photographed the model.

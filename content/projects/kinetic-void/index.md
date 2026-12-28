@@ -4,7 +4,7 @@ category: architecture
 year: 2020
 summary: 학생 수가 줄며 늘어난 학교의 빈 공간을 파내어, 마을과 함께 쓰는 도서관과 공유공간으로 바꾼 초등학교 리모델링.
 type: 졸업작품 · 학교 리모델링
-role: 공동 작업 (3인)
+role: 공동 작업 (3인) — 모델링, 렌더링, 환경 시뮬레이션, 다이어그램, 도면, 패널 제작
 tools: [AutoCAD, Rhino, Photoshop, Ecotect, ECO2]
 captions:
   cover.jpg: 운동장에서 본 서쪽 입면
@@ -112,4 +112,8 @@ captions:
 
 ## 모형
 
-![두 방향에서 본 모형](model.jpg)
+![두 방향에서 본 모형 — 사진: 팀원](model.jpg)
+
+## 맡은 부분
+
+3인 공동 작업이며, 나는 모델링, 렌더링, 환경 시뮬레이션, Photoshop 작업, 다이어그램, 도면, 패널 제작 등 작업 대부분을 맡았다. 모형 사진은 팀원이 찍었다.
