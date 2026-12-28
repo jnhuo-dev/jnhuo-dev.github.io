@@ -4,7 +4,7 @@ summary: An add-in feature that classifies Revit model elements by name and para
 type: Revit add-in
 role: Designed and developed the quantity takeoff feature within an in-house civil BIM add-in team project; produced the user manual, training materials and demo video; ran in-house training
 captions:
-  cover.png: Results tab of the "슬래브" (slab) sheet — volumes and subtotal for the 5 elements with "슬래브" in their name, with 125 unclassified elements listed below
+  cover.png: "Concept diagram: rigid-frame bridge members sorted by type and totaled by volume. From top to bottom, the table lists slab, approach slabs, pavement (bridge), pavement (culvert), other members and the total. Figures come from the exported Excel summary sheet; the total also covers the culvert and other elements in the same model"
 ---
 
 ## What I built
@@ -37,6 +37,8 @@ A feature that picks out concrete members in a Revit model and compiles their vo
 Settings you use often can be saved and loaded again in other projects.
 
 ![The template menu and sheet settings. Elements with "슬래브" (slab) in the family name are grouped by the second piece of the name when split on "_"](image-01.png)
+
+![Results tab of the "슬래브" (slab) sheet — volumes and subtotal for the 5 elements with "슬래브" in their name, with 125 unclassified elements listed below](image-03.png)
 
 ![The summary sheet of the exported Excel file: count and volume by sheet and group, the total, and unclassified elements in one table](image-02.png)
 
