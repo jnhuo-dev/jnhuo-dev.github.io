@@ -37,8 +37,6 @@ I then developed the model by refining the surfaces into curves. A band running 
 
 I rendered the curved surfaces in orange. A platform by the windows sits 300 mm above the floor, and the stair landing is 1,200 mm high.
 
-![Final rendering — original, before enhancement](rendering-01.jpg)
-
 The cover image and the image below are existing renderings enhanced with Gemini. Furniture, props, people and the view outside may differ from the actual design.
 
 ![The classroom seen from the desk — existing rendering enhanced with Gemini (AI)](rendering-02.jpg)
