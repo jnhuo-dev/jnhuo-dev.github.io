@@ -53,7 +53,7 @@ The form took shape over three sketches.
 
 ![Ramp and courtyard](perspective-02.jpg)
 
-![Interior looking up from the living room — image made with Gemini (AI)](perspective-03.jpg)
+![Interior looking up from the living room](perspective-03.jpg)
 
 ## Plans
 

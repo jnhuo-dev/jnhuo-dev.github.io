@@ -56,7 +56,7 @@ captions:
 
 ![경사로와 중정](perspective-02.jpg)
 
-![거실에서 올려다본 실내 — Gemini(AI)로 만든 이미지](perspective-03.jpg)
+![거실에서 올려다본 실내](perspective-03.jpg)
 
 ## 평면
 
