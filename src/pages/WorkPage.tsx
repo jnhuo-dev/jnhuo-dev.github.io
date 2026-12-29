@@ -15,6 +15,7 @@ export default function WorkPage() {
       <header className="page-head page-head--list">
         <h1>{t("work_title")}</h1>
         {profile.workNote ? <p className="page-head__lead">{profile.workNote}</p> : null}
+        {profile.role ? <p className="hero__role">{profile.role}</p> : null}
       </header>
 
       {projectGroups.map((group) => (
