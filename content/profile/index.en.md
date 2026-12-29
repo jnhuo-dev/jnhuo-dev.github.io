@@ -25,9 +25,7 @@ education:
 activities:
   - period: 2020
     title: BBIM (Architectural Engineering student club, SeoulTech)
-    text: |
-      Club president · Ran the club's YouTube channel and made most of its videos, including Revit, AutoCAD and Dynamo tutorials
-      21 videos · about 1,650 subscribers · 89K views on the top video (as of December 2026)
+    text: Club president · Ran the club's YouTube channel and made most of its videos, including Revit, AutoCAD and Dynamo tutorials
     links:
       Watch on YouTube: https://www.youtube.com/@bbim8780
 

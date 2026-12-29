@@ -84,7 +84,6 @@ declare module "virtual:content" {
   export type Entry = {
     period?: string;
     title: string;
-    /** 줄을 나누면 화면에서도 나뉜다. */
     text?: string;
     links?: ProjectLink[];
   };
