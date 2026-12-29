@@ -122,21 +122,12 @@ ol {
 }
 
 .header__home {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.header__name {
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  flex: none;
 }
 
 /* 초상화는 투명 배경 그림을 마스크로 써서, 글자처럼 색(호버 시 주황)이 바뀐다. */
 .header__portrait {
-  flex: none;
+  display: block;
   height: 56px;
   aspect-ratio: 169 / 240;
   background: currentColor;
@@ -810,26 +801,8 @@ button.pdf__title[aria-pressed="true"],
     gap: 12px;
   }
 
-  .header__home {
-    gap: 8px;
-  }
-
   .header__portrait {
     height: 46px;
-  }
-
-  .header__name {
-    font-size: 0.875rem;
-    text-wrap: balance;
-  }
-
-  /* 영어 이름은 길어서 조금 작게 하고, 좁으면 두 줄로 넘긴다. */
-  :lang(en) .header__name {
-    font-size: 0.8rem;
-  }
-
-  .header__right {
-    flex: none;
   }
 
   .header__right {
@@ -990,11 +963,4 @@ button.pdf__title[aria-pressed="true"],
 .prose .inline-fig a {
   display: block;
   text-decoration: none;
-}
-
-/* 아주 좁은 화면의 영어 메뉴에는 이름이 들어갈 자리가 없다. */
-@media (max-width: 350px) {
-  :lang(en) .header__name {
-    display: none;
-  }
 }
