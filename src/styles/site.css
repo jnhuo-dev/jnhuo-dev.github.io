@@ -1026,3 +1026,102 @@ button.pdf__title[aria-pressed="true"],
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ───────── login ───────── */
+
+.account {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--ink-2);
+  transition: color 0.15s;
+}
+
+.account:hover,
+.account.is-active {
+  color: var(--accent);
+}
+
+.account svg {
+  width: 24px;
+  height: 24px;
+}
+
+.account img,
+.account__initial {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.account__initial {
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.button {
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--accent);
+}
+
+.button:disabled {
+  background: var(--card);
+  color: var(--ink-3);
+  cursor: default;
+}
+
+.spec + .button {
+  margin-top: 28px;
+}
+
+@media (max-width: 640px) {
+  .account {
+    width: 28px;
+  }
+}
+
+/* 메뉴와 아이콘이 좁은 휴대폰 화면을 넘치지 않게 */
+@media (max-width: 400px) {
+  .header,
+  .header__right,
+  .header__nav {
+    gap: 8px;
+  }
+
+  .header__nav {
+    font-size: 0.85rem;
+  }
+
+  .account {
+    width: 24px;
+  }
+}
+
+@media (max-width: 340px) {
+  .header,
+  .header__right,
+  .header__nav {
+    gap: 6px;
+  }
+
+  .header__nav {
+    font-size: 0.78rem;
+  }
+}

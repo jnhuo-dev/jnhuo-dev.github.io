@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { builtAt } from "virtual:content";
+import AccountLink from "./AccountLink";
 import { navItems, useProfile } from "../lib/content";
 import { useLang, type Lang } from "../lib/i18n";
 
@@ -43,6 +44,7 @@ function Header({ pathname }: { pathname: string }) {
           })}
         </nav>
         <LangToggle />
+        <AccountLink />
       </div>
     </header>
   );
