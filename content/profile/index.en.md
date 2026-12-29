@@ -23,9 +23,9 @@ education:
     text: School of Architecture, Architectural Engineering · GPA 4.03/4.5
 
 activities:
-  - period: 2020
+  - period: 2018 – 2020
     title: BBIM (Architectural Engineering student club, SeoulTech)
-    text: Club president · Ran the club's YouTube channel and made most of its videos, including Revit, AutoCAD and Dynamo tutorials
+    text: Club president in 2020 · Ran the club's YouTube channel and made most of its videos, including Revit, AutoCAD and Dynamo tutorials
     links:
       Watch on YouTube: https://www.youtube.com/@bbim8780
 

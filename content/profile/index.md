@@ -30,9 +30,9 @@ education:
 
 # 동아리 활동: 최근 것부터
 activities:
-  - period: 2020
+  - period: 2018 – 2020
     title: BBIM (서울과학기술대학교 건축공학전공 학과 동아리)
-    text: 동아리 회장 · 유튜브 채널 운영, Revit·AutoCAD·Dynamo 강의 등 영상 대부분 제작
+    text: 2020년 동아리 회장 · 유튜브 채널 운영, Revit·AutoCAD·Dynamo 강의 등 영상 대부분 제작
     links:
       YouTube 채널 보기: https://www.youtube.com/@bbim8780
 
