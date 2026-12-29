@@ -6,7 +6,6 @@ summary: 선형을 따라 박스 암거 한 동을 3D 모델로 만드는 Revit 
 type: Revit 애드인
 role: 개인 작업
 tools: [C#, WPF, Revit API]
-featured: true
 order: 2
 captions:
   cover.jpg: 모델링 결과물

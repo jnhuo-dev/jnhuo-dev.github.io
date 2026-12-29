@@ -6,7 +6,6 @@ summary: 검토보고서 작성과 BIM 검토 업무를 돕는 Revit 도구 모�
 type: Revit 애드인
 role: 기획 · 개발
 tools: [C#, Revit, Revit API, WinForms, Visual Studio]
-featured: true
 order: 5
 captions:
   cover.jpg: JHSLAB 리본 메뉴 — 모델링, 검사, 검토보고서 자동화, 조달청

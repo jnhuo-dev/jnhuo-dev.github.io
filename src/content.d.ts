@@ -51,7 +51,8 @@ declare module "virtual:content" {
     tools: string[];
     summary?: string;
     award?: string;
-    featured: boolean;
+    /** 홈에 나오는 순서. 없으면 홈에 나오지 않는다. */
+    featured?: number;
     draft: boolean;
     cover?: Figure;
     figures: Figure[];
@@ -95,6 +96,8 @@ declare module "virtual:content" {
     intro?: string;
     email?: string;
     github?: string;
+    /** 작업 탭 제목 아래 한 문장 */
+    workNote?: string;
     contactNote?: string;
     photo?: string;
     html: string;
@@ -118,6 +121,8 @@ declare module "virtual:content" {
     name?: string;
     role?: string;
     intro?: string;
+    /** 작업 탭 제목 아래 한 문장 */
+    workNote?: string;
     contactNote?: string;
     html?: string;
     career?: Entry[];

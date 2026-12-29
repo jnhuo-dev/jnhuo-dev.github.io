@@ -1,3 +1,4 @@
+import ContactList from "../components/ContactList";
 import { useDocumentTitle, useProfile } from "../lib/content";
 import { useLang } from "../lib/i18n";
 
@@ -15,26 +16,7 @@ export default function ContactPage() {
 
       <section className="section">
         <h2 className="section__title">{t("contact_section")}</h2>
-        <dl className="spec spec--contact">
-          {profile.email ? (
-            <div>
-              <dt>{t("email")}</dt>
-              <dd>
-                <a href={`mailto:${profile.email}`}>{profile.email}</a>
-              </dd>
-            </div>
-          ) : null}
-          {profile.github ? (
-            <div>
-              <dt>GitHub</dt>
-              <dd>
-                <a href={profile.github} target="_blank" rel="noreferrer">
-                  {profile.github.replace(/^https?:\/\//, "")}
-                </a>
-              </dd>
-            </div>
-          ) : null}
-        </dl>
+        <ContactList />
       </section>
     </article>
   );

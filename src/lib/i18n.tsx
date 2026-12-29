@@ -8,7 +8,11 @@ const STORAGE_KEY = "lang";
 /** 화면에 고정으로 나오는 문구. 작업·소개 글은 content/의 index.en.md에서 온다. */
 const STRINGS = {
   ko: {
+    nav_home: "홈",
     nav_work: "작업",
+    work_title: "작업",
+    more_work: "전체 작업 보기 →",
+    more_profile: "소개 더 보기 →",
     nav_profile: "소개",
     nav_contact: "연락",
     nav_label: "주요 메뉴",
@@ -57,7 +61,11 @@ const STRINGS = {
     machine_note: "",
   },
   en: {
+    nav_home: "Home",
     nav_work: "Work",
+    work_title: "Work",
+    more_work: "All work →",
+    more_profile: "More about me →",
     nav_profile: "About",
     nav_contact: "Contact",
     nav_label: "Main menu",
@@ -199,6 +207,7 @@ export function localizeProfile(profile: Profile, lang: Lang): Profile {
     name: en.name ?? profile.nameEn ?? profile.name,
     role: en.role ?? profile.role,
     intro: en.intro ?? profile.intro,
+    workNote: en.workNote ?? profile.workNote,
     contactNote: en.contactNote ?? profile.contactNote,
     html: en.html ?? profile.html,
     career: en.career ?? profile.career,

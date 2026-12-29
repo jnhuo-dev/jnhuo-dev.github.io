@@ -34,7 +34,7 @@ function Header({ pathname }: { pathname: string }) {
       <div className="header__right">
         <nav className="header__nav" aria-label={t("nav_label")}>
           {navItems.map((item) => {
-            const active = item.path === "/" ? pathname === "/" || pathname.startsWith("/projects/") : pathname === item.path;
+            const active = pathname === item.path || (item.path === "/work" && pathname.startsWith("/projects/"));
             return (
               <NavLink key={item.path} to={item.path} className={active ? "is-active" : undefined} aria-current={active ? "page" : undefined}>
                 {t(item.key)}

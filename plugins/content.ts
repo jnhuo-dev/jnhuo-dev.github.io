@@ -37,7 +37,7 @@ const PROJECT_KEYS = [
 // index.en.md에 쓸 수 있는 항목 (나머지는 한국어 파일 값을 그대로 쓴다)
 const PROJECT_EN_KEYS = ["title", "type", "role", "summary", "award", "tags", "captions", "links"];
 const PROFILE_EN_KEYS = [
-  "name", "role", "intro", "description", "contactNote",
+  "name", "role", "intro", "description", "workNote", "contactNote",
   "career", "education", "activities", "experience", "earlyExperience", "certificates", "awards", "skills",
 ];
 
@@ -47,7 +47,7 @@ const TEMPLATE_SUMMARY = "목록과 미리보기에 나오는 한 줄 설명";
 const LONG_TEXT = 1500;
 
 const PROFILE_KEYS = [
-  "name", "nameEn", "role", "intro", "description", "email", "github", "contactNote",
+  "name", "nameEn", "role", "intro", "description", "email", "github", "workNote", "contactNote",
   "career", "education", "activities", "experience", "earlyExperience", "certificates", "awards", "skills",
 ];
 
@@ -183,6 +183,13 @@ function loadProjects(ctx: Ctx, dir: string): Project[] {
     const years = year.match(/\d{4}/g);
     if (!years) fail(ctx, file, `year에 연도를 써주세요. 예: 2024 또는 2023-2024 (노트는 date만 써도 됩니다) (지금 값: ${year || "없음"})`);
 
+    // 홈에 나오는 순서. 비우거나 false면 홈에 나오지 않는다.
+    const featuredValue = optionalString(data.featured);
+    const featured = featuredValue && featuredValue !== "false" ? Number(featuredValue) : undefined;
+    if (featured !== undefined && !(Number.isInteger(featured) && featured > 0)) {
+      fail(ctx, file, `featured에는 홈에 나올 순서를 숫자로 써주세요. 예: 1 (지금 값: ${featuredValue})`);
+    }
+
     const draft = asBool(data.draft);
     if (draft && ctx.isBuild) continue;
 
@@ -254,7 +261,7 @@ function loadProjects(ctx: Ctx, dir: string): Project[] {
       tools: asStringList(ctx, file, data.tools, "tools"),
       summary: optionalString(data.summary),
       award: optionalString(data.award),
-      featured: asBool(data.featured),
+      featured,
       draft,
       cover: coverName ? figure(coverName) : undefined,
       figures: images.filter((name) => name !== coverName && !usedInBody.has(name)).map(figure),
@@ -334,6 +341,7 @@ function loadProfile(ctx: Ctx, dir: string): Profile {
     intro: optionalString(data.intro),
     email: optionalString(data.email),
     github: optionalString(data.github),
+    workNote: optionalString(data.workNote),
     contactNote: optionalString(data.contactNote),
     photo: photo ? assetToken(ctx, path.join(dir, photo)) : undefined,
     html: renderMarkdown(ctx, file, dir, images, body, new Set(), new Set()),
@@ -368,6 +376,7 @@ function loadProfileEn(ctx: Ctx, dir: string, images: string[]): ProfileText | u
     name: optionalString(data.name),
     role: optionalString(data.role),
     intro: optionalString(data.intro),
+    workNote: optionalString(data.workNote),
     contactNote: optionalString(data.contactNote),
     html: body.trim() ? renderMarkdown(ctx, file, dir, images, body, new Set(), new Set()) : undefined,
     career: entries("career"),

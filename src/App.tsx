@@ -4,6 +4,7 @@ import ContactPage from "./pages/ContactPage";
 import IndexPage from "./pages/IndexPage";
 import ProfilePage from "./pages/ProfilePage";
 import ProjectPage from "./pages/ProjectPage";
+import WorkPage from "./pages/WorkPage";
 
 export default function App() {
   return (
@@ -11,6 +12,7 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<IndexPage />} />
+          <Route path="work" element={<WorkPage />} />
           <Route path="projects/:slug" element={<ProjectPage />} />
           <Route path="profile" element={<ProfilePage />} />
           <Route path="contact" element={<ContactPage />} />
