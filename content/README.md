@@ -1,6 +1,6 @@
 # 사이트 내용 관리
 
-사이트에 보이는 글과 이미지는 전부 이 `content/` 폴더에 있습니다. 코드는 건드리지 않아도 됩니다. 브라우저 탭 제목과 카톡·링크드인 링크 미리보기 문구도 `profile/index.md`의 `name`, `role`, `description`에서 자동으로 만들어지니, `index.html`은 고치지 않아도 됩니다.
+사이트에 보이는 글과 이미지는 전부 이 `content/` 폴더에 있습니다. 코드는 건드리지 않아도 됩니다. 브라우저 탭 제목과 카톡·링크드인 링크 미리보기 문구도 `profile/index.md`의 `name`, `role`, `intro`에서 자동으로 만들어지니, `index.html`은 고치지 않아도 됩니다. 단, 미리보기 이미지(`public/link-preview.png`) 속 문구는 그림이라 `intro`를 바꾸면 이미지도 새로 만들어야 합니다.
 
 ```
 content/
