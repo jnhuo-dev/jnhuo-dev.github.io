@@ -12,6 +12,7 @@ export default function ProfilePage() {
     [t("experience"), profile.experience],
     [t("early_experience"), profile.earlyExperience],
     [t("education"), profile.education],
+    [t("activities"), profile.activities],
     [t("certificates"), profile.certificates],
     [t("awards"), profile.awards],
   ];
@@ -81,6 +82,15 @@ function Schedule({ title, entries }: { title: string; entries: Entry[] }) {
             <dd>
               <strong>{entry.title}</strong>
               {entry.text ? <p className="spec__sub">{entry.text}</p> : null}
+              {entry.links?.length ? (
+                <p className="spec__sub">
+                  {entry.links.map((link) => (
+                    <a key={link.url} href={link.url} target="_blank" rel="noreferrer" className="spec__link">
+                      {link.label}
+                    </a>
+                  ))}
+                </p>
+              ) : null}
             </dd>
           </div>
         ))}

@@ -22,6 +22,15 @@ education:
     title: Seoul National University of Science and Technology
     text: School of Architecture, Architectural Engineering · GPA 4.03/4.5
 
+activities:
+  - period: 2020
+    title: BBIM (Architectural Engineering student club, SeoulTech)
+    text: |
+      Club president · Ran the club's YouTube channel and made most of its videos, including Revit, AutoCAD and Dynamo tutorials
+      21 videos · about 1,650 subscribers · 89K views on the top video (as of December 2026)
+    links:
+      Watch on YouTube: https://www.youtube.com/@bbim8780
+
 experience:
   - period: 2025.01 – Present
     title: Dongmyeong Engineering Consultants & Architecture

@@ -28,6 +28,16 @@ education:
     title: 서울과학기술대학교 
     text: 건축학부 건축공학 전공 · 학점 4.03/4.5
 
+# 동아리 활동: 최근 것부터
+activities:
+  - period: 2020
+    title: BBIM (서울과학기술대학교 건축공학전공 학과 동아리)
+    text: |
+      동아리 회장 · 유튜브 채널 운영, Revit·AutoCAD·Dynamo 강의 등 영상 대부분 제작
+      영상 21개 · 구독자 약 1,650명 · 최고 조회수 8.9만 회 (2026년 12월 기준)
+    links:
+      YouTube 채널 보기: https://www.youtube.com/@bbim8780
+
 # 경력: 최근 것부터
 experience:
   - period: 2025.01 – 현재
