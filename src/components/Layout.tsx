@@ -1,12 +1,15 @@
 import { useEffect } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { builtAt } from "virtual:content";
-import AccountLink from "./AccountLink";
+import { useAuth } from "../lib/auth";
 import { navItems, useProfile } from "../lib/content";
 import { useLang, type Lang } from "../lib/i18n";
+import LoginPage from "../pages/LoginPage";
+import AccountLink from "./AccountLink";
 
 export default function Layout() {
   const { pathname } = useLocation();
+  const { status } = useAuth();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -16,7 +19,9 @@ export default function Layout() {
     <div className="site">
       <Header pathname={pathname} />
       <main className="main">
-        <Outlet />
+        {/* 로그인 전에는 어느 주소로 들어와도 로그인 화면만 보인다.
+            화면만 가리는 것이라, 글과 이미지 파일 자체를 지키지는 못한다. */}
+        {status === "in" ? <Outlet /> : status === "loading" ? null : <LoginPage />}
       </main>
       <Footer />
     </div>
@@ -25,6 +30,7 @@ export default function Layout() {
 
 function Header({ pathname }: { pathname: string }) {
   const profile = useProfile();
+  const { status } = useAuth();
   const { t } = useLang();
 
   return (
@@ -33,16 +39,18 @@ function Header({ pathname }: { pathname: string }) {
         <span className="header__portrait" />
       </Link>
       <div className="header__right">
-        <nav className="header__nav" aria-label={t("nav_label")}>
-          {navItems.map((item) => {
-            const active = pathname === item.path || (item.path === "/work" && pathname.startsWith("/projects/"));
-            return (
-              <NavLink key={item.path} to={item.path} className={active ? "is-active" : undefined} aria-current={active ? "page" : undefined}>
-                {t(item.key)}
-              </NavLink>
-            );
-          })}
-        </nav>
+        {status === "in" ? (
+          <nav className="header__nav" aria-label={t("nav_label")}>
+            {navItems.map((item) => {
+              const active = pathname === item.path || (item.path === "/work" && pathname.startsWith("/projects/"));
+              return (
+                <NavLink key={item.path} to={item.path} className={active ? "is-active" : undefined} aria-current={active ? "page" : undefined}>
+                  {t(item.key)}
+                </NavLink>
+              );
+            })}
+          </nav>
+        ) : null}
         <LangToggle />
         <AccountLink />
       </div>
