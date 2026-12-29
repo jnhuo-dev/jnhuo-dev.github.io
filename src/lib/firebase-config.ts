@@ -8,10 +8,13 @@ import type { FirebaseOptions } from "firebase/app";
  * 서비스 계정 키(private_key가 들어 있는 JSON)는 비밀이므로 절대 여기에 넣지 않는다.
  */
 export const firebaseConfig: FirebaseOptions = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  appId: "",
+  apiKey: "AIzaSyDCIcLfDuY11GT0-MDgiDNR6xFHg8aN7Yo",
+  authDomain: "portpolio-test.firebaseapp.com",
+  projectId: "portpolio-test",
+  storageBucket: "portpolio-test.firebasestorage.app",
+  messagingSenderId: "781087056163",
+  appId: "1:781087056163:web:5799eb3004c3ad43942c96",
+  measurementId: "G-2R4SP7F179",
 };
 
 export const firebaseReady = Boolean(firebaseConfig.apiKey && firebaseConfig.authDomain);
