@@ -38,7 +38,7 @@ const PROJECT_KEYS = [
 const PROJECT_EN_KEYS = ["title", "type", "role", "summary", "award", "tags", "captions", "links"];
 const PROFILE_EN_KEYS = [
   "name", "role", "intro", "description", "contactNote",
-  "career", "education", "experience", "earlyExperience", "certificates", "awards", "skills",
+  "career", "education", "activities", "experience", "earlyExperience", "certificates", "awards", "skills",
 ];
 
 const TEMPLATE_TITLE = "작업 이름";
@@ -48,7 +48,7 @@ const LONG_TEXT = 1500;
 
 const PROFILE_KEYS = [
   "name", "nameEn", "role", "intro", "description", "email", "github", "contactNote",
-  "career", "education", "experience", "earlyExperience", "certificates", "awards", "skills",
+  "career", "education", "activities", "experience", "earlyExperience", "certificates", "awards", "skills",
 ];
 
 class ContentError extends Error {}
@@ -339,6 +339,7 @@ function loadProfile(ctx: Ctx, dir: string): Profile {
     html: renderMarkdown(ctx, file, dir, images, body, new Set(), new Set()),
     career: asEntries(ctx, file, data.career, "career"),
     education: asEntries(ctx, file, data.education, "education"),
+    activities: asEntries(ctx, file, data.activities, "activities"),
     experience: asEntries(ctx, file, data.experience, "experience"),
     earlyExperience: asEntries(ctx, file, data.earlyExperience, "earlyExperience"),
     certificates: asEntries(ctx, file, data.certificates, "certificates"),
@@ -371,6 +372,7 @@ function loadProfileEn(ctx: Ctx, dir: string, images: string[]): ProfileText | u
     html: body.trim() ? renderMarkdown(ctx, file, dir, images, body, new Set(), new Set()) : undefined,
     career: entries("career"),
     education: entries("education"),
+    activities: entries("activities"),
     experience: entries("experience"),
     earlyExperience: entries("earlyExperience"),
     certificates: entries("certificates"),
@@ -604,7 +606,7 @@ function asEntries(ctx: Ctx, file: string, value: unknown, key: string): Entry[]
     const obj = asObject(ctx, file, item, `${key}[${index + 1}]`);
     const title = optionalString(obj.title);
     if (!title) fail(ctx, file, `${key}의 ${index + 1}번째 항목에 title이 필요합니다.`);
-    return { period: optionalString(obj.period), title, text: optionalString(obj.text) };
+    return { period: optionalString(obj.period), title, text: optionalString(obj.text), links: asLinks(ctx, file, obj.links) };
   });
 }
 

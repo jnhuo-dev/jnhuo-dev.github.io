@@ -85,6 +85,7 @@ declare module "virtual:content" {
     period?: string;
     title: string;
     text?: string;
+    links?: ProjectLink[];
   };
 
   export type Profile = {
@@ -99,6 +100,8 @@ declare module "virtual:content" {
     html: string;
     career: Entry[];
     education: Entry[];
+    /** 동아리 활동 */
+    activities: Entry[];
     experience: Entry[];
     /** 인턴·계약직·단기 근무 */
     earlyExperience: Entry[];
@@ -119,6 +122,7 @@ declare module "virtual:content" {
     html?: string;
     career?: Entry[];
     education?: Entry[];
+    activities?: Entry[];
     experience?: Entry[];
     earlyExperience?: Entry[];
     certificates?: Entry[];
