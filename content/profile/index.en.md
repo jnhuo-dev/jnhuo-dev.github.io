@@ -4,6 +4,7 @@
 name: Park Jun Ho
 role: Revit · Rhino · API · coding · Civil BIM · Architectural BIM
 intro: I studied architectural engineering, worked in design and BIM, and now build tools that cut out the repetitive work inside Revit.
+workNote: Revit add-ins, BIM projects, architectural design and study notes.
 contactNote: I work on BIM automation, Revit add-in development, and computational design.
 
 career:

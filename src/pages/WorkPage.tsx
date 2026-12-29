@@ -1,18 +1,20 @@
 import { Link } from "react-router-dom";
 import ProjectCard from "../components/ProjectCard";
-import { useDocumentTitle, useProjectGroups, type LocalProject } from "../lib/content";
+import { useDocumentTitle, useProfile, useProjectGroups, type LocalProject } from "../lib/content";
 import { useLang } from "../lib/i18n";
 
 /** 전체 작업 목록 */
 export default function WorkPage() {
   const { t } = useLang();
   useDocumentTitle(t("work_title"));
+  const profile = useProfile();
   const projectGroups = useProjectGroups();
 
   return (
     <>
       <header className="page-head page-head--list">
         <h1>{t("work_title")}</h1>
+        {profile.workNote ? <p className="page-head__lead">{profile.workNote}</p> : null}
       </header>
 
       {projectGroups.map((group) => (

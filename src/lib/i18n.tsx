@@ -207,6 +207,7 @@ export function localizeProfile(profile: Profile, lang: Lang): Profile {
     name: en.name ?? profile.nameEn ?? profile.name,
     role: en.role ?? profile.role,
     intro: en.intro ?? profile.intro,
+    workNote: en.workNote ?? profile.workNote,
     contactNote: en.contactNote ?? profile.contactNote,
     html: en.html ?? profile.html,
     career: en.career ?? profile.career,

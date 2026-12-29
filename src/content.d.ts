@@ -96,6 +96,8 @@ declare module "virtual:content" {
     intro?: string;
     email?: string;
     github?: string;
+    /** 작업 탭 제목 아래 한 문장 */
+    workNote?: string;
     contactNote?: string;
     photo?: string;
     html: string;
@@ -119,6 +121,8 @@ declare module "virtual:content" {
     name?: string;
     role?: string;
     intro?: string;
+    /** 작업 탭 제목 아래 한 문장 */
+    workNote?: string;
     contactNote?: string;
     html?: string;
     career?: Entry[];

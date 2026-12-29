@@ -9,6 +9,7 @@ intro: 건축공학을 전공하고 건축설계와 BIM 실무를 거쳐, 현재
 # 미리보기 이미지(public/link-preview.png) 속 문구는 자동으로 바뀌지 않습니다.
 email: jnhuo0951@gmail.com
 github: https://github.com/jnhuo-dev
+workNote: Revit 애드인 개발부터 BIM, 건축 설계까지, 그동안 해 온 작업과 공부 기록을 모았습니다.    # 작업 탭 제목 아래 문장
 contactNote: BIM 자동화, Revit 애드인 개발, 컴퓨테이셔널 디자인을 하고 있습니다.
 
 # 경력 흐름: 오래된 것부터
