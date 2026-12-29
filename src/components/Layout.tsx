@@ -28,8 +28,9 @@ function Header({ pathname }: { pathname: string }) {
 
   return (
     <header className="header">
-      <Link className="header__home" to="/" aria-label={`${profile.name} ${t("home")}`} title={profile.name}>
+      <Link className="header__home" to="/" aria-label={`${profile.name} ${t("home")}`}>
         <span className="header__portrait" />
+        <span className="header__name">{profile.name}</span>
       </Link>
       <div className="header__right">
         <nav className="header__nav" aria-label={t("nav_label")}>
