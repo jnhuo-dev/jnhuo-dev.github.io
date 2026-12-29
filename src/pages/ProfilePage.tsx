@@ -1,4 +1,5 @@
 import type { Entry } from "virtual:content";
+import ProfileIntro from "../components/ProfileIntro";
 import { useDocumentTitle, useProfile } from "../lib/content";
 import { useLang } from "../lib/i18n";
 
@@ -29,14 +30,7 @@ export default function ProfilePage() {
 
       <section className="section">
         <h2 className="section__title">{t("profile_intro")}</h2>
-        <div className="profile">
-          {profile.photo ? (
-            <figure className="profile__photo">
-              <img src={profile.photo} alt={`${profile.name} ${t("photo_alt")}`} />
-            </figure>
-          ) : null}
-          {profile.html ? <div className="prose" dangerouslySetInnerHTML={{ __html: profile.html }} /> : null}
-        </div>
+        <ProfileIntro />
       </section>
 
       {schedules.map(([title, entries]) => (entries.length > 0 ? <Schedule key={title} title={title} entries={entries} /> : null))}

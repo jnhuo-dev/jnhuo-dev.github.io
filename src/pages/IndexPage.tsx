@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import ContactList from "../components/ContactList";
+import ProfileIntro from "../components/ProfileIntro";
 import ProjectCard from "../components/ProjectCard";
 import { useDocumentTitle, useFeaturedProjects, useProfile } from "../lib/content";
 import { useLang } from "../lib/i18n";
@@ -30,17 +31,7 @@ export default function IndexPage() {
       </HomeSection>
 
       <HomeSection id="profile" title={t("nav_profile")} to="/profile" more={t("more_profile")}>
-        <dl className="spec">
-          {profile.career.map((entry) => (
-            <div key={`${entry.period}-${entry.title}`}>
-              <dt className="num">{entry.period}</dt>
-              <dd>
-                <strong>{entry.title}</strong>
-                {entry.text ? <p className="spec__sub">{entry.text}</p> : null}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <ProfileIntro />
       </HomeSection>
 
       <HomeSection id="contact" title={t("nav_contact")}>
