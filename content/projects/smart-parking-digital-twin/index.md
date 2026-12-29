@@ -8,7 +8,7 @@ role: 제작 전체 — 모델링, 3D 프린팅, Arduino 회로·코드, Unreal 
 award: CDE DX Awards 2020 장려상
 tools: [Rhino, Unreal Engine 4, UE4Duino, Arduino, Cubicreator3, 3D Printer]
 captions:
-  cover.jpg: 최종 완성본 — Arduino와 연결한 주차장 모형(앞)과 Unreal Engine 화면(뒤)
+  cover.png: 개념도 — 모형에 차를 놓으면 디지털 주차장의 같은 자리에도 차가 나타난다
 links:
   시연 영상: https://www.youtube.com/watch?v=bftu3PV_Dqo
 ---
@@ -22,6 +22,8 @@ links:
 모형의 빈자리에 차를 놓으면 화면 속 같은 자리에 주황색 차가 나타나고, 차를 빼면 사라진다. 모형의 LED도 함께 바뀌어, 빈자리는 켜지고 주차된 자리는 꺼진다. 시연에서는 한 자리의 센서를 Unreal Engine에 연결했다.
 
 ![차를 놓았을 때(왼쪽)와 뺐을 때(오른쪽) — 화면의 주황색 차와 모형의 LED가 함께 바뀐다](demo-model.jpg)
+
+![전체 구성 — Arduino와 연결한 주차장 모형(앞)과 Unreal Engine 화면(뒤)](final.jpg)
 
 ## 전체 흐름
 

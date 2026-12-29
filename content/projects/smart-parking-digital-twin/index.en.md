@@ -5,7 +5,7 @@ type: Digital twin · Competition
 role: All production work — modeling, 3D printing, Arduino circuit and code, Unreal Engine Blueprints, demo video
 award: CDE DX Awards 2020, Encouragement Prize
 captions:
-  cover.jpg: Finished work — the parking lot model wired to Arduino (front) and the Unreal Engine screens (back)
+  cover.png: Concept — a car placed on the model also appears in the same space of the digital parking lot
 links:
   Demo video: https://www.youtube.com/watch?v=bftu3PV_Dqo
 ---
@@ -19,6 +19,8 @@ To stop drivers from circling a parking lot, they need to know right away which 
 Placing a car in an empty space on the model makes an orange car appear in the same space on screen, and removing it makes the car disappear. The LEDs on the model change too: they are on for empty spaces and off for taken ones. For the demo, the sensor of one space was connected to Unreal Engine.
 
 ![Car placed (left) and removed (right) — the orange car on screen and the LED on the model change together](demo-model.jpg)
+
+![Full setup — the parking lot model wired to Arduino (front) and the Unreal Engine screens (back)](final.jpg)
 
 ## Overall flow
 
