@@ -6,7 +6,7 @@ summary: 도로 선형과 단면 치수로 라멘교 한 동을 3D 모델로 만
 type: Revit 애드인
 role: 개인 작업
 tools: [C#, WPF, Revit API]
-featured: true
+featured: 1
 order: 1
 captions:
   cover.jpg: 모델링 결과물

@@ -18,7 +18,7 @@ export default function ProjectPage() {
     return (
       <div className="empty">
         <p>{t("not_found")}</p>
-        <Link to="/">{t("to_list")}</Link>
+        <Link to="/work">{t("to_list")}</Link>
       </div>
     );
   }
@@ -40,7 +40,7 @@ export default function ProjectPage() {
   return (
     <article className="project">
       <header className="page-head">
-        <Link to="/" className="back">
+        <Link to="/work" className="back">
           {t("back")}
         </Link>
         <p className="page-head__eyebrow">

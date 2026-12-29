@@ -215,7 +215,7 @@ ol {
 /* ───────── home ───────── */
 
 .hero {
-  padding: clamp(64px, 12vw, 160px) 0 clamp(16px, 4vw, 40px);
+  padding: clamp(48px, 7vw, 96px) 0 0;
 }
 
 .hero__text {
@@ -963,4 +963,66 @@ button.pdf__title[aria-pressed="true"],
 .prose .inline-fig a {
   display: block;
   text-decoration: none;
+}
+
+/* ───────── home sections ───────── */
+
+/* 홈은 한눈에 훑는 화면이라 다른 페이지보다 간격을 좁힌다 */
+.section--home {
+  margin-top: 72px;
+}
+
+.section__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.section__more {
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  transition: color 0.15s;
+}
+
+.section__more:hover {
+  color: var(--accent);
+}
+
+.cards--home {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+
+.cards--home .card__summary {
+  -webkit-line-clamp: 3;
+}
+
+.card__category {
+  margin-bottom: 4px;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.page-head--list {
+  padding-bottom: 0;
+}
+
+@media (max-width: 960px) {
+  .section__head {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 640px) {
+  .section--home {
+    margin-top: 56px;
+  }
+
+  .cards--home {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

@@ -51,7 +51,8 @@ declare module "virtual:content" {
     tools: string[];
     summary?: string;
     award?: string;
-    featured: boolean;
+    /** 홈에 나오는 순서. 없으면 홈에 나오지 않는다. */
+    featured?: number;
     draft: boolean;
     cover?: Figure;
     figures: Figure[];
