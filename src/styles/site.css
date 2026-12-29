@@ -121,13 +121,21 @@ ol {
   backdrop-filter: blur(8px);
 }
 
-.header__name {
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+.header__home {
+  flex: none;
 }
 
-.header__name:hover {
+/* 초상화는 투명 배경 그림을 마스크로 써서, 글자처럼 색(호버 시 주황)이 바뀐다. */
+.header__portrait {
+  display: block;
+  height: 56px;
+  aspect-ratio: 169 / 240;
+  background: currentColor;
+  mask: url("../assets/portrait.png") center / contain no-repeat;
+  transition: background-color 0.15s;
+}
+
+.header__home:hover {
   color: var(--accent);
 }
 
@@ -738,7 +746,6 @@ button.pdf__title[aria-pressed="true"],
 
 /* ───────── language ───────── */
 
-.header__name,
 .header__nav a,
 .lang button {
   white-space: nowrap;
@@ -794,8 +801,8 @@ button.pdf__title[aria-pressed="true"],
     gap: 12px;
   }
 
-  .header__name {
-    font-size: 1rem;
+  .header__portrait {
+    height: 46px;
   }
 
   .header__right {
