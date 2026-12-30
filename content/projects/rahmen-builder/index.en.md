@@ -70,6 +70,12 @@ Once I saw this pattern, the problem changed. Instead of "build eight members," 
 
 This split later became the backbone of the new structure: code that draws sections (`ProfileFactory`) and code that computes position and direction (`AlignmentBasis`) live apart.
 
+## Tying every value to one alignment
+
+The answer to the second question was in the **alignment**. A line has two end points, and at every position along it there is a tangent that tells you which way it is heading. From that tangent I derived the left and right direction vectors, then used trigonometry to work out the angles and distances that place each member.
+
+So when the alignment gets longer, or a straight line becomes a curve, the position and direction of the members change with it. Instead of fixing coordinates one by one, I **defined a reference and the relationships to it**. This was where I felt I had truly put the idea of parametric modeling into practice.
+
 ## When stuck, go to the simplest case
 
 Wing walls were the hardest. They run off the end of the abutment at an angle, and once the wing wall angle, the skew (the angle at which the bridge meets the road), and the start and end points were all tangled together, the results kept pointing the wrong way. Eventually the code was too tangled to move forward, so I went back to an earlier file and started a new branch.
@@ -154,6 +160,12 @@ Once the frame was set, the way I added features changed. When a new request cam
 WPF running inside Revit can force-close all of Revit with one small mistake. Once, clicking a radio button shut Revit down instantly. Tracing the cause, I found that WPF's `GroupName` and a derived property in the ViewModel kept updating each other until they hit a StackOverflow.
 
 I didn't stop at fixing that one spot. I set a rule: "don't use `GroupName` on radio buttons; handle mutual exclusion with converters and the ViewModel," and changed every radio group in the bridge feature the same way. Turning a problem you've hit once into a rule for the whole codebase, rather than a single fix, is also part of protecting the structure.
+
+## Working it out myself, testing one step at a time
+
+I started the bridge before AI coding was as established as it is now. I planned it myself, worked through the trigonometry, and drafted the logic in Grasshopper. When I got stuck, I asked an AI in a chat window, pasted the answer into my code, and tested it in Revit through Add-In Manager, one piece at a time.
+
+It may look old-fashioned now, but I enjoyed it the whole way through, and I was truly proud when the model came out right. AI has since changed how I work, and I doubt I could easily build something this way again. That is why this feature, with so much of my own thinking and experience in it, is especially dear to me.
 
 ## Looking back
 
